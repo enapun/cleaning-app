@@ -2567,8 +2567,8 @@ function findBukkenInfo(name) {
 function bukkenInfoHtml(name) {
   const inf = findBukkenInfo(name);
   if (!inf || (!inf.owner && !inf.level && !inf.out && !inf.in)) return '';
-  const lv = Math.max(0, Math.min(3, parseInt(inf.level, 10) || 0));
-  const stars = lv ? `<span style="color:#f5a623;letter-spacing:1px">${'★'.repeat(lv)}</span><span style="color:#ddd;letter-spacing:1px">${'★'.repeat(3 - lv)}</span>` : '';
+  const lv = Math.max(0, Math.min(5, parseInt(inf.level, 10) || 0));
+  const stars = lv ? `<span style="color:#f5a623;letter-spacing:1px">${'★'.repeat(lv)}</span><span style="color:#ddd;letter-spacing:1px">${'★'.repeat(5 - lv)}</span>` : '';
   return `<div style="font-size:11px;color:var(--muted);margin-top:3px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
     ${inf.owner ? `<span>👤 ${inf.owner}</span>` : ''}${stars ? `<span>難易度 ${stars}</span>` : ''}
     ${(inf.out || inf.in) ? `<span style="color:var(--text);font-weight:600">🕙 ${inf.out ? 'OUT ' + inf.out : ''}${inf.out && inf.in ? '／' : ''}${inf.in ? 'IN ' + inf.in : ''}</span>` : ''}</div>`;
