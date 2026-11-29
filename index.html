@@ -1096,6 +1096,7 @@ function initApp() {
   document.getElementById('tb-name').textContent = currentStaff;
   showMyRank();
   document.getElementById('tb-date').textContent = now.getFullYear()+'年'+MONTHS[now.getMonth()]+now.getDate()+'日（'+DAYS[now.getDay()]+'）';
+  loadBukkenInfo();
   shiftMonth = new Date(now.getFullYear(), now.getMonth(), 1);
   histMonth = new Date(now.getFullYear(), now.getMonth(), 1);
   payMonth  = new Date(now.getFullYear(), now.getMonth() - 1, 1);
@@ -1609,7 +1610,7 @@ function toggleTask(el) {
 
 const PHOTO_GAS_URL = 'https://script.google.com/macros/s/AKfycbwrnnrfyqQRdfoNHsZo44KBepaBP3NYGLXS8WTgGoYRZgKb4OcFSZ87sQhLCxbvBWgV/exec';
 const PHOTO_MAX_PX = 1280;  // 長辺（1600→1280に下げて速く）
-const PHOTO_BATCH  = 10;    // 1回のURL発行枚数
+const PHOTO_BATCH  = 25;    // 1回のURL発行枚数（10→25：GASへの問い合わせ回数を減らす。GAS側の上限は30）
 const PHOTO_CONC   = 3;     // 同時処理数
 const PHOTO_SKIP_REASONS = ['リネン未完成の為', '研修中', '直接送信済み', 'その他（理由）'];
 const PHOTO_SKIP_OTHER = 'その他（理由）'; // これを選んだときは理由の入力が必須
@@ -2301,6 +2302,7 @@ function renderShiftList(shifts, ms) {
           ${s.role?`<span style="font-size:11px;padding:2px 7px;border-radius:20px;font-weight:600;background:${s.role==='清掃'?'rgba(52,199,89,0.12)':'rgba(255,149,0,0.12)'};color:${s.role==='清掃'?'var(--green-d)':'#c67800'}">${s.role}</span>`:''}
         </div>
         ${s.bukken?`<div style="font-size:13px;font-weight:600;color:var(--text);margin-top:4px;display:flex;align-items:center;flex-wrap:wrap">🏠 ${s.bukken}${manualBtnHtml(s.bukken)}</div>`:''}
+        ${s.bukken?bukkenInfoHtml(s.bukken):''}
         ${s.linen?`<div style="font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4">🛏 ${s.linen}</div>`:''}
         ${s.memo?`<div style="font-size:12px;color:var(--muted);margin-top:2px">${s.memo}</div>`:''}
       </div>
@@ -2539,6 +2541,39 @@ function manualBtnHtml(name) {
   return `<button onclick="event.stopPropagation();openBukkenManual('${safe}')" style="font-size:11px;padding:3px 9px;border-radius:20px;border:1px solid var(--border);background:#eef4ff;color:#1a73e8;font-weight:600;cursor:pointer;margin-left:6px">📋 マニュアル</button>`;
 }
 
+// ========== 物件の情報（オーナー・難易度）==========
+// 【マスタ】物件一覧の「オーナー」「難易度」「OUT時刻」「IN時刻」列をGASから読み込んで、物件名の横に表示する
+let bukkenInfo = {};
+try { bukkenInfo = JSON.parse(localStorage.getItem('cos_bukken_info') || '{}'); } catch (e) { bukkenInfo = {}; }
+async function loadBukkenInfo() {
+  if (!GAS_URL) return;
+  try {
+    const res = await gasGet({ type: 'bukkenInfo' });
+    if (res && res.ok && res.info) {
+      bukkenInfo = res.info;
+      try { localStorage.setItem('cos_bukken_info', JSON.stringify(bukkenInfo)); } catch (e) {}
+      if (document.getElementById('tp-shift')?.classList.contains('on') && typeof shiftData !== 'undefined') renderShiftList(shiftData, monthStr(shiftMonth));
+      if (document.getElementById('m-manual-picker')?.classList.contains('open')) renderManualPickerList();
+    }
+  } catch (e) { /* 読めなくても予定表はそのまま使える */ }
+}
+function findBukkenInfo(name) {
+  if (!name) return null;
+  if (bukkenInfo[name.trim()]) return bukkenInfo[name.trim()];
+  const norm = normalizeBukkenName(name);
+  const hit = Object.keys(bukkenInfo).find(k => normalizeBukkenName(k) === norm);
+  return hit ? bukkenInfo[hit] : null;
+}
+function bukkenInfoHtml(name) {
+  const inf = findBukkenInfo(name);
+  if (!inf || (!inf.owner && !inf.level && !inf.out && !inf.in)) return '';
+  const lv = Math.max(0, Math.min(3, parseInt(inf.level, 10) || 0));
+  const stars = lv ? `<span style="color:#f5a623;letter-spacing:1px">${'★'.repeat(lv)}</span><span style="color:#ddd;letter-spacing:1px">${'★'.repeat(3 - lv)}</span>` : '';
+  return `<div style="font-size:11px;color:var(--muted);margin-top:3px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    ${inf.owner ? `<span>👤 ${inf.owner}</span>` : ''}${stars ? `<span>難易度 ${stars}</span>` : ''}
+    ${(inf.out || inf.in) ? `<span style="color:var(--text);font-weight:600">🕙 ${inf.out ? 'OUT ' + inf.out : ''}${inf.out && inf.in ? '／' : ''}${inf.in ? 'IN ' + inf.in : ''}</span>` : ''}</div>`;
+}
+
 // 予定に出ていない物件でも、物件一覧から選んで誰でもマニュアルを見られるようにする
 function showManualPicker() {
   const search = document.getElementById('manual-picker-search');
@@ -2565,7 +2600,7 @@ function renderManualPickerList() {
   listEl.innerHTML = filtered.map(name => {
     const safe = String(name).replace(/'/g, "\\'");
     return `<button onclick="closeModal('m-manual-picker');openBukkenManual('${safe}')" style="text-align:left;padding:12px 14px;background:var(--card);border:1.5px solid var(--border);border-radius:12px;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:space-between">
-      <span>${name}</span><span style="color:var(--muted);font-size:16px">›</span>
+      <span>${name}${bukkenInfoHtml(name)}</span><span style="color:var(--muted);font-size:16px">›</span>
     </button>`;
   }).join('');
 }
