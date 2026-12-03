@@ -1144,38 +1144,53 @@ const HOSHU_ITEMS = [
   'ブラシ','コロコロ本体','単三電池','単四電池','電球','その他'
 ];
 
-// ===== 物件別の補充チェック表（マニュアルの「ゲスト用備品」から作成）=====
-// match：物件名にこの文字が入っていれば、この表を使う（全角半角・大文字小文字は気にしない）
-// {h:'…'} は見出し。note は表の上に出す補充の基準
-const HOSHU_CLEAN = [{h:'掃除用品'},
-  'セスキ詰め替え','クエン酸詰め替え','マイペット','バスマジックリン','トイレマジックリン','カビキラー','ジフ',
-  '食器用スポンジ','風呂用スポンジ','クイックルワイパーウェット','クイックルワイパードライ','コロコロ','ブラシ',
-  {h:'その他'},'単三電池','単四電池','電球','その他'];
+// ===== 物件別の補充チェック表 =====
+// match   ：物件名にこの文字が入っていれば、この表を使う（全角半角・大文字小文字は気にしない）
+// items   ：アプリの「補充依頼」で選べる物（通常補充依頼）
+// discord ：補充依頼ではなく、大倉宛にディスコード「┣💬｜現場共有・引き継ぎ窓」へ投げる物
+// note    ：表の上に出す注意
+// ここに無い物件は、今まで通りの補充表（HOSHU_ITEMS）
+const HOSHU_DISCORD_CH = '大倉宛にディスコード「┣💬｜現場共有・引き継ぎ窓」へ';
+const HOSHU_CLEAN_ONLY = ['補充なし','マイペット','セスキ','クエン酸','トイレシート','バスマジックリン','トイレマジックリン'];
 const HOSHU_BY_BUKKEN = [
+  { match:['十三'],
+    note:'物件に今残っている物は全部使ってOK。混ざるので先に使い切ってください。なくなったら、うちの備品を置いてください',
+    items:['補充なし','トイレットペーパー','箱ティッシュ','洗濯洗剤','食器洗剤','手洗い洗剤','ゴミ袋',
+           'シャンプー類','スポンジ','排水溝ネット','単三電池','単四電池','電球'],
+    discord:['お菓子','柔軟剤','コーヒー','キッチンペーパー','調味料','水','スリッパ','歯ブラシ','テーブルクロスの洗濯代'] },
+  { match:['ナルト'],
+    note:'補充依頼は清掃備品だけです',
+    items:['補充なし','マイペット','セスキ','クエン酸','トイレシート'],
+    discord:['シャンプー','コンディショナー','ボディソープ','ハンドソープ','トイレットペーパー','ティッシュ','ゴミ袋',
+             '排水溝ネット','洗濯洗剤','クイックルワイパーシート','ハンドタオルペーパー','コーヒーカプセル',
+             'アメニティ系（コットン・櫛・歯ブラシ・ボディタオル）','バスマジックリン','トイレマジックリン','食器洗剤'] },
   { match:['山王'],
-    note:'トイレットペーパー：各トイレ6個（予備4＋ホルダー2）／ゴミ袋：10枚／キレイキレイ・キュキュット・シャンプー類：8割／アタック：1本。歯ブラシ・剃刀（6個ずつ）・サランラップ・アルミホイル・キッチンペーパー・割り箸・アロマオイル・消毒液・ブルーレット・サニタリーの黒い袋・予備リネンは、備品庫にもなければ補充依頼ではなく大倉宛にディスコード「現場共有・引き継ぎ窓」へ',
-    items:['補充なし',{h:'ゲスト用備品'},
-      'トイレットペーパー','ゴミ袋大','ゴミ袋小','箱ティッシュ',
-      'キレイキレイ','キュキュット','シャンプー','コンディショナー','ボディソープ','アタック',
-      ...HOSHU_CLEAN] },
+    items:HOSHU_ITEMS,
+    discord:['歯ブラシ','剃刀','サランラップ','アルミホイル','キッチンペーパー','割り箸','アロマオイル','消毒液','ブルーレット'] },
+  { match:['小路東'],
+    note:'補充依頼は清掃備品だけです。清掃備品以外はすべてオーナー様の手配です',
+    items:HOSHU_CLEAN_ONLY,
+    discord:['ゴミ袋45L','ティッシュペーパー','シャンプー','コンディショナー','ボディソープ','食器洗剤','洗濯洗剤',
+             '無印良品の基礎化粧品','メイク落とし','スリッパ','歯ブラシ','剃刀'] },
+  { match:['岸ベース'],
+    note:'補充依頼は清掃備品だけです',
+    items:HOSHU_CLEAN_ONLY,
+    discord:['ホットケーキミックス1袋','飴','アルフォート（一旦停止）','お茶パック','紅茶パック','キッチンダスター2枚',
+             'キッチンスポンジ','救急キット','綿棒','コットン','ソルト','ブラックペッパー','オリーブオイル',
+             'フレグランスオイル','ウェットティッシュ'] },
   { match:['日商'],
     note:'トイレットペーパー：各トイレ3個（予備2＋ホルダー1）／ゴミ袋：10枚／使い捨てスリッパ：5枚／歯ブラシ：5本／キレイキレイ・キュキュット・シャンプー類・アタック：8割（アタックは1本予備）／台所用ネット・新品ダスター1枚',
     items:['補充なし',{h:'ゲスト用備品'},
       'トイレットペーパー','ゴミ袋大','ゴミ袋小','箱ティッシュ',
       'キレイキレイ','キュキュット','シャンプー','コンディショナー','ボディソープ','アタック',
       '歯ブラシ','使い捨てスリッパ','台所用ネット','ダスター',
-      ...HOSHU_CLEAN] },
-  { match:['小路東'],
-    note:'トイレットペーパー：各トイレ4個（予備2＋ホルダー2）／ゴミ袋：10枚／使い捨てスリッパ：5枚／歯ブラシ：5本／キレイキレイ・キュキュット・シャンプー類・アタック：8割（アタックは1本予備）',
-    items:['補充なし',{h:'ゲスト用備品'},
-      'トイレットペーパー','ゴミ袋大','ゴミ袋小','箱ティッシュ',
-      'キレイキレイ','キュキュット','シャンプー','コンディショナー','ボディソープ','アタック',
-      '歯ブラシ','使い捨てスリッパ',
-      ...HOSHU_CLEAN] },
+      {h:'掃除用品'},'セスキ詰め替え','クエン酸詰め替え','マイペット','バスマジックリン','トイレマジックリン','カビキラー','ジフ',
+      '食器用スポンジ','風呂用スポンジ','クイックルワイパーウェット','クイックルワイパードライ','コロコロ','ブラシ',
+      {h:'その他'},'単三電池','単四電池','電球','その他'] },
   { match:['NANIWA','なにわ','ナニワ'],
     note:'セスキ・マイペット・クエン酸以外の備品は先方（オーナー）の補充です。足りない物は【補充依頼】ではなく【社員報告窓】で共有してください',
     items:['補充なし','セスキ詰め替え','マイペット','クエン酸詰め替え'] },
-  // 海遊館・十三：マニュアルが無い／未アップのため、まだ通常の表を使う
+  // 海遊館：マニュアル本体がGitHubに無いため、まだ通常の表
 ];
 
 function hoshuSetOf(bukken) {
@@ -1184,22 +1199,33 @@ function hoshuSetOf(bukken) {
   return HOSHU_BY_BUKKEN.find(x => x.match.some(m => n.includes(normalizeBukkenName(m)))) || null;
 }
 
+function hoshuBox_(id, css) {
+  let el = document.getElementById(id);
+  if (!el) {
+    el = document.createElement('div');
+    el.id = id;
+    el.style.cssText = 'font-size:12px;line-height:1.6;border-radius:10px;padding:8px 10px;margin-top:4px;' + css;
+    const box = document.getElementById('kanryo-hoshu-checks');
+    box.parentNode.insertBefore(el, box);
+  }
+  return el;
+}
+
 // 清掃完了モーダルの補充チェック表を、選んだ物件に合わせて出し直す
 function renderKanryoHoshu() {
   const isCH = ['ｸﾘｰﾅｰｽﾞﾊｲ','クリーナーズハイ','クリIナIズハイ'].includes(currentStaff);
   const bukken = (document.getElementById('kanryo-bukken') || {}).value || '';
   const set = isCH ? null : hoshuSetOf(bukken);
   renderHoshuChecks('kanryo-hoshu-checks', isCH ? CLEANERS_HIGH_HOSHU_ITEMS : (set ? set.items : HOSHU_ITEMS));
-  let noteEl = document.getElementById('kanryo-hoshu-note');
-  if (!noteEl) {
-    noteEl = document.createElement('div');
-    noteEl.id = 'kanryo-hoshu-note';
-    noteEl.style.cssText = 'font-size:12px;line-height:1.6;color:#8a5a00;background:#fff7e0;border:1px solid #f0d58a;border-radius:10px;padding:8px 10px;margin-top:4px';
-    const box = document.getElementById('kanryo-hoshu-checks');
-    box.parentNode.insertBefore(noteEl, box);
-  }
+  const noteEl = hoshuBox_('kanryo-hoshu-note', 'color:#8a5a00;background:#fff7e0;border:1px solid #f0d58a');
   noteEl.style.display = set && set.note ? 'block' : 'none';
   noteEl.textContent = set && set.note ? '📦 ' + set.note : '';
+  const dcEl = hoshuBox_('kanryo-hoshu-discord', 'color:#9b1c1c;background:#fdecec;border:1px solid #f3b4b4');
+  const dc = set && set.discord ? set.discord : [];
+  dcEl.style.display = dc.length ? 'block' : 'none';
+  dcEl.innerHTML = dc.length
+    ? '<b>💬 下の物は補充依頼ではなく、' + HOSHU_DISCORD_CH + '</b><br>' + dc.join('・')
+    : '';
   const other = document.getElementById('kanryo-hoshu-other');
   if (other) { other.value = ''; other.style.display = 'none'; }
 }
