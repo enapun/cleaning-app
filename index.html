@@ -529,7 +529,7 @@ select.form-control { -webkit-appearance: none; }
     <div class="modal-title">✅ 清掃完了</div>
     <div class="form-group">
       <label class="form-label">物件名</label>
-      <select class="form-control" id="kanryo-bukken" onchange="renderKanryoTasks()">
+      <select class="form-control" id="kanryo-bukken" onchange="renderKanryoTasks();renderKanryoHoshu()">
         <option value="">選択してください</option>
       </select>
     </div>
@@ -1144,6 +1144,66 @@ const HOSHU_ITEMS = [
   'ブラシ','コロコロ本体','単三電池','単四電池','電球','その他'
 ];
 
+// ===== 物件別の補充チェック表（マニュアルの「ゲスト用備品」から作成）=====
+// match：物件名にこの文字が入っていれば、この表を使う（全角半角・大文字小文字は気にしない）
+// {h:'…'} は見出し。note は表の上に出す補充の基準
+const HOSHU_CLEAN = [{h:'掃除用品'},
+  'セスキ詰め替え','クエン酸詰め替え','マイペット','バスマジックリン','トイレマジックリン','カビキラー','ジフ',
+  '食器用スポンジ','風呂用スポンジ','クイックルワイパーウェット','クイックルワイパードライ','コロコロ','ブラシ',
+  {h:'その他'},'単三電池','単四電池','電球','その他'];
+const HOSHU_BY_BUKKEN = [
+  { match:['山王'],
+    note:'トイレットペーパー：各トイレ6個（予備4＋ホルダー2）／ゴミ袋：10枚／キレイキレイ・キュキュット・シャンプー類：8割／アタック：1本。歯ブラシ・剃刀（6個ずつ）・サランラップ・アルミホイル・キッチンペーパー・割り箸・アロマオイル・消毒液・ブルーレット・サニタリーの黒い袋・予備リネンは、備品庫にもなければ補充依頼ではなく大倉宛にディスコード「現場共有・引き継ぎ窓」へ',
+    items:['補充なし',{h:'ゲスト用備品'},
+      'トイレットペーパー','ゴミ袋大','ゴミ袋小','箱ティッシュ',
+      'キレイキレイ','キュキュット','シャンプー','コンディショナー','ボディソープ','アタック',
+      ...HOSHU_CLEAN] },
+  { match:['日商'],
+    note:'トイレットペーパー：各トイレ3個（予備2＋ホルダー1）／ゴミ袋：10枚／使い捨てスリッパ：5枚／歯ブラシ：5本／キレイキレイ・キュキュット・シャンプー類・アタック：8割（アタックは1本予備）／台所用ネット・新品ダスター1枚',
+    items:['補充なし',{h:'ゲスト用備品'},
+      'トイレットペーパー','ゴミ袋大','ゴミ袋小','箱ティッシュ',
+      'キレイキレイ','キュキュット','シャンプー','コンディショナー','ボディソープ','アタック',
+      '歯ブラシ','使い捨てスリッパ','台所用ネット','ダスター',
+      ...HOSHU_CLEAN] },
+  { match:['小路東'],
+    note:'トイレットペーパー：各トイレ4個（予備2＋ホルダー2）／ゴミ袋：10枚／使い捨てスリッパ：5枚／歯ブラシ：5本／キレイキレイ・キュキュット・シャンプー類・アタック：8割（アタックは1本予備）',
+    items:['補充なし',{h:'ゲスト用備品'},
+      'トイレットペーパー','ゴミ袋大','ゴミ袋小','箱ティッシュ',
+      'キレイキレイ','キュキュット','シャンプー','コンディショナー','ボディソープ','アタック',
+      '歯ブラシ','使い捨てスリッパ',
+      ...HOSHU_CLEAN] },
+  { match:['NANIWA','なにわ','ナニワ'],
+    note:'セスキ・マイペット・クエン酸以外の備品は先方（オーナー）の補充です。足りない物は【補充依頼】ではなく【社員報告窓】で共有してください',
+    items:['補充なし','セスキ詰め替え','マイペット','クエン酸詰め替え'] },
+  // 海遊館・十三：マニュアルが無い／未アップのため、まだ通常の表を使う
+];
+
+function hoshuSetOf(bukken) {
+  const n = normalizeBukkenName(bukken || '');
+  if (!n) return null;
+  return HOSHU_BY_BUKKEN.find(x => x.match.some(m => n.includes(normalizeBukkenName(m)))) || null;
+}
+
+// 清掃完了モーダルの補充チェック表を、選んだ物件に合わせて出し直す
+function renderKanryoHoshu() {
+  const isCH = ['ｸﾘｰﾅｰｽﾞﾊｲ','クリーナーズハイ','クリIナIズハイ'].includes(currentStaff);
+  const bukken = (document.getElementById('kanryo-bukken') || {}).value || '';
+  const set = isCH ? null : hoshuSetOf(bukken);
+  renderHoshuChecks('kanryo-hoshu-checks', isCH ? CLEANERS_HIGH_HOSHU_ITEMS : (set ? set.items : HOSHU_ITEMS));
+  let noteEl = document.getElementById('kanryo-hoshu-note');
+  if (!noteEl) {
+    noteEl = document.createElement('div');
+    noteEl.id = 'kanryo-hoshu-note';
+    noteEl.style.cssText = 'font-size:12px;line-height:1.6;color:#8a5a00;background:#fff7e0;border:1px solid #f0d58a;border-radius:10px;padding:8px 10px;margin-top:4px';
+    const box = document.getElementById('kanryo-hoshu-checks');
+    box.parentNode.insertBefore(noteEl, box);
+  }
+  noteEl.style.display = set && set.note ? 'block' : 'none';
+  noteEl.textContent = set && set.note ? '📦 ' + set.note : '';
+  const other = document.getElementById('kanryo-hoshu-other');
+  if (other) { other.value = ''; other.style.display = 'none'; }
+}
+
 // ｸﾘｰﾅｰｽﾞﾊｲ専用 補充選択肢（Blues／OPT）
 const CLEANERS_HIGH_HOSHU_ITEMS = ['シャンプー','コンディショナー','ボディソープ','補充なし','その他'];
 
@@ -1190,7 +1250,8 @@ function renderHoshuChecks(containerId, items) {
   const el = document.getElementById(containerId);
   if (!el) return;
   const list = items || HOSHU_ITEMS;
-  el.innerHTML = list.map(item => `
+  el.innerHTML = list.map(item => (item && item.h) ? `
+    <div style="grid-column:1/-1;font-size:12px;font-weight:700;color:var(--muted);margin-top:6px">${item.h}</div>` : `
     <label class="hoshu-item" onclick="toggleHoshu(this)">
       <div class="hoshu-check">✓</div>
       <span>${item}</span>
@@ -2665,7 +2726,7 @@ function openModal(id) {
     if (hoshuBlock) hoshuBlock.style.display = 'block';
     if (hoshuMemoBlock) hoshuMemoBlock.style.display = 'none';
     // ｸﾘｰﾅｰｽﾞﾊｲはBlues／OPT専用の5項目、それ以外は通常の備品リストを表示
-    renderHoshuChecks('kanryo-hoshu-checks', isCleanersHigh ? CLEANERS_HIGH_HOSHU_ITEMS : HOSHU_ITEMS);
+    renderKanryoHoshu();   // 選ばれている物件に合わせた補充表（山王・日商ビル・小路東・Naniwa Blueは専用）
     // チェックをリセット
     document.querySelectorAll('#kanryo-hoshu-checks .hoshu-item').forEach(i => i.classList.remove('checked'));
     const memoEl = document.getElementById('kanryo-hoshu-memo');
