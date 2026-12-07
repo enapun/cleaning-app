@@ -360,6 +360,15 @@ select.form-control { -webkit-appearance: none; }
       </button>
     </div>
 
+    <!-- ★の目標（スタッフ一覧の「★の目標」列に書いた一言） -->
+    <div id="rank-card" style="display:none;margin:0 0 14px;padding:14px 16px;border-radius:14px;background:#fff7e0;border:1.5px solid #f6d58b;color:#5b4300">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <span style="font-size:13px;font-weight:800">⭐ 次の★に上がるには</span>
+        <span id="rank-card-stars" style="font-size:14px;font-weight:800;color:#b7791f;letter-spacing:1px"></span>
+      </div>
+      <div id="rank-card-note" style="font-size:15px;line-height:1.6;white-space:pre-wrap"></div>
+    </div>
+
     <!-- Status card -->
       <div id="status-card" class="status-card">
         <div class="status-bg"></div>
@@ -1095,6 +1104,7 @@ function initApp() {
   const now = new Date();
   document.getElementById('tb-name').textContent = currentStaff;
   showMyRank();
+  loadRankNote();
   document.getElementById('tb-date').textContent = now.getFullYear()+'年'+MONTHS[now.getMonth()]+now.getDate()+'日（'+DAYS[now.getDay()]+'）';
   loadBukkenInfo();
   shiftMonth = new Date(now.getFullYear(), now.getMonth(), 1);
@@ -1123,6 +1133,20 @@ async function autoSync() {
 }
 
 // 自分の評価（月間シート3行目の ☆☆★★★）を名前の横に出す
+// 自分あての「次の★に上がるには」を読み込んで、ホームに出す（無ければ出さない）
+async function loadRankNote() {
+  const card = document.getElementById('rank-card');
+  if (!card || !currentStaff) return;
+  try {
+    const r = await gasGet({ type: 'rankNote', staff: currentStaff });
+    const note = r && r.ok ? String(r.note || '').trim() : '';
+    if (!note) { card.style.display = 'none'; return; }
+    document.getElementById('rank-card-note').textContent = note;
+    document.getElementById('rank-card-stars').innerHTML = document.getElementById('tb-rank').innerHTML;
+    card.style.display = 'block';
+  } catch (e) { /* 読めなければ出さない */ }
+}
+
 function showMyRank() {
   const el = document.getElementById('tb-rank');
   if (!el) return;
@@ -2852,6 +2876,7 @@ async function syncData() {
     try { const i = await gasGet({ type:'init' }); if (i.ok) { if (i.plus) plusMap = i.plus; if (i.staff) staffList = i.staff; } } catch (e) {}
     save();
     showMyRank();
+    loadRankNote();
     toast('✅ 同期完了');
   } catch(e) { toast('❌ 通信エラー', 3000); } finally { hideLoading(); }
 }
