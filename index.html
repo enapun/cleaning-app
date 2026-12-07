@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Cleaning OS</title>
+<title>Cleaning OS Tokyo</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -66,8 +66,6 @@ body { background: var(--bg); font-family: var(--sans); color: var(--text); min-
 .topbar { background: var(--card); border-bottom: 0.5px solid var(--border); padding: calc(var(--safe-top) + 12px) 16px 12px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
 .topbar-left { }
 .topbar-name { font-size: 17px; font-weight: 700; }
-.tb-rank { margin-left: 8px; font-size: 13px; font-weight: 700; color: #b7791f; background: #fff7e0; border: 1px solid #f6d58b; border-radius: 999px; padding: 1px 8px; vertical-align: 2px; letter-spacing: 1px; }
-.tb-rank:empty { display: none; }
 .topbar-date { font-size: 12px; color: var(--muted); margin-top: 1px; }
 .topbar-right { display: flex; gap: 8px; align-items: center; }
 .icon-btn { width: 34px; height: 34px; border-radius: 50%; background: var(--bg); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 16px; }
@@ -216,14 +214,6 @@ select.form-control { -webkit-appearance: none; }
 .shift-date-col.today-col .shift-date-num { color:var(--accent); }
 
 /* CONNECTING overlay */
-.break-overlay { display: none; position: fixed; inset: 0; z-index: 250; background: linear-gradient(160deg,#ff9500,#ff6a00); color: #fff; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 24px; text-align: center; }
-.break-overlay.open { display: flex; }
-.break-overlay .bo-icon { font-size: 72px; line-height: 1; }
-.break-overlay .bo-title { font-size: 30px; font-weight: 800; letter-spacing: 2px; }
-.break-overlay .bo-sub { font-size: 15px; opacity: .92; }
-.break-overlay .bo-time { font-size: 48px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.break-overlay .bo-end { margin-top: 10px; width: 100%; max-width: 340px; padding: 20px; border: none; border-radius: 18px; background: #fff; color: #ff6a00; font-size: 22px; font-weight: 800; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
-.break-overlay .bo-mistake { margin-top: 4px; background: rgba(255,255,255,.18); color: #fff; border: 1.5px solid rgba(255,255,255,.7); border-radius: 12px; padding: 10px 16px; font-size: 14px; font-weight: 700; }
 .loading-overlay { display: none; position: fixed; inset: 0; background: rgba(255,255,255,0.85); backdrop-filter: blur(4px); z-index: 300; align-items: center; justify-content: center; flex-direction: column; gap: 16px; }
 .loading-overlay.show { display: flex; }
 .spinner { width: 36px; height: 36px; border: 3px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin .7s linear infinite; }
@@ -238,20 +228,6 @@ select.form-control { -webkit-appearance: none; }
 .empty { text-align: center; padding: 48px 20px; }
 .empty-emoji { font-size: 44px; margin-bottom: 14px; }
 .empty-text { font-size: 14px; color: var(--muted); line-height: 1.6; }
-
-/* 物件ごとの注意・チェック */
-.task-box{border-radius:12px;padding:12px 14px;margin:0 0 14px}
-.task-warn{background:#fff4d6;border:1.5px solid #f5b400;color:#3d2e00}
-.task-check{background:#eaf4ff;border:1.5px solid #4a90e2;color:#0f2a4a}
-.task-title{font-weight:800;font-size:15px;margin-bottom:6px;display:flex;justify-content:space-between}
-.task-notes{margin:0;padding-left:20px;font-size:15px;line-height:1.6}
-.task-ok{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:700;font-size:15px}
-.task-ok input{width:22px;height:22px}
-.task-item{display:flex;align-items:center;gap:10px;padding:10px;margin-top:6px;background:#fff;border-radius:10px;font-size:15px;cursor:pointer;color:#1c1c1e}
-.task-item .hoshu-check{flex:0 0 auto}
-.task-item.checked{background:#d9f5df}
-.task-item.checked .hoshu-check{background:#34c759;border-color:#34c759;color:#fff}
-.task-hint{font-size:12px;opacity:.75;margin-top:8px}
 </style>
 </head>
 <body>
@@ -262,7 +238,7 @@ select.form-control { -webkit-appearance: none; }
     <div class="app-icon">
       <svg fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
     </div>
-    <div class="setup-title">Cleaning OS</div>
+    <div class="setup-title">Cleaning OS 東京</div>
     <div class="setup-sub">スタッフ勤怠・清掃報告アプリ</div>
 
     <!-- スタッフ選択 -->
@@ -333,7 +309,7 @@ select.form-control { -webkit-appearance: none; }
 <div class="screen" id="s-app">
   <div class="topbar">
     <div class="topbar-left">
-      <div class="topbar-name"><span id="tb-name">—</span><span id="tb-rank" class="tb-rank"></span></div>
+      <div class="topbar-name" id="tb-name">—</div>
       <div class="topbar-date" id="tb-date">—</div>
     </div>
     <div class="topbar-right">
@@ -367,7 +343,6 @@ select.form-control { -webkit-appearance: none; }
         <div class="status-main" id="sc-main">未出勤</div>
         <div class="status-row">
           <div class="status-stat"><div class="status-stat-num" id="sc-in">—:——</div><div class="status-stat-lbl">出勤時刻</div></div>
-          <div class="status-stat"><div class="status-stat-num" id="sc-clean">0件</div><div class="status-stat-lbl">清掃完了</div></div>
           <div class="status-stat"><div class="status-stat-num" id="sc-out">—:——</div><div class="status-stat-lbl">退勤時刻</div></div>
         </div>
       </div>
@@ -497,79 +472,53 @@ select.form-control { -webkit-appearance: none; }
   </div>
 </div>
 
-<!-- 清掃開始モーダル -->
+<!-- 清掃開始モーダル（東京版：物件は手入力） -->
 <div class="modal-bg" id="m-kaisho">
   <div class="modal-sheet">
     <div class="modal-handle"></div>
-    <div class="modal-title">🏠 清掃開始</div>
+    <div class="modal-title">🧹 清掃開始</div>
     <div class="form-group">
-      <label class="form-label">物件名</label>
-      <select class="form-control" id="kaisho-bukken" onchange="renderKaishoTasks()">
-        <option value="">選択してください</option>
-      </select>
+      <label class="form-label">物件名（入力してください）</label>
+      <input class="form-control" id="kaisho-bukken" list="bukken-recent" placeholder="例：〇〇マンション 302" autocomplete="off">
     </div>
-    <div id="kaisho-tasks"></div>
     <div class="form-group">
       <label class="form-label">開始時刻</label>
       <input class="form-control" id="kaisho-time" type="time">
     </div>
-    <div class="form-group">
-      <label class="form-label">備考（任意）</label>
-      <input class="form-control" id="kaisho-memo" placeholder="例：チェックアウト遅延あり">
-    </div>
-    <button class="modal-btn modal-btn-green" onclick="submitKaisho()">清掃開始を報告</button>
+    <button class="modal-btn modal-btn-primary" style="background:#34c759" onclick="submitKaisho()">清掃開始を報告</button>
     <button class="modal-btn modal-btn-cancel" onclick="closeModal('m-kaisho')">キャンセル</button>
   </div>
 </div>
 
-<!-- 清掃完了モーダル -->
+<!-- 清掃完了モーダル（東京版：物件・補充は手入力） -->
 <div class="modal-bg" id="m-kanryo">
   <div class="modal-sheet">
     <div class="modal-handle"></div>
     <div class="modal-title">✅ 清掃完了</div>
     <div class="form-group">
-      <label class="form-label">物件名</label>
-      <select class="form-control" id="kanryo-bukken" onchange="renderKanryoTasks();renderKanryoHoshu()">
-        <option value="">選択してください</option>
-      </select>
+      <label class="form-label">物件名（入力してください）</label>
+      <input class="form-control" id="kanryo-bukken" list="bukken-recent" placeholder="例：〇〇マンション 302" autocomplete="off">
     </div>
-    <div id="kanryo-tasks"></div>
     <div class="form-group">
       <label class="form-label">完了時刻</label>
       <input class="form-control" id="kanryo-time" type="time">
     </div>
-    <div class="form-group" id="kanryo-hoshu-block">
-      <label class="form-label">補充依頼（必要なものを選択）</label>
-      <div id="kanryo-hoshu-checks" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px"></div>
-      <input class="form-control" id="kanryo-hoshu-other" placeholder="「その他」の中身を入力（例：単二電池、ハンガー）" style="display:none;margin-top:8px">
-    </div>
-    <div class="form-group" id="kanryo-hoshu-memo-block" style="display:none">
-      <label class="form-label">補充・備考（任意）</label>
-      <input class="form-control" id="kanryo-hoshu-memo" placeholder="例：トイレットペーパー不足">
+    <div class="form-group">
+      <label class="form-label">補充依頼（足りない物を入力）</label>
+      <textarea class="form-control" id="kanryo-hoshu" rows="3" placeholder="例：トイレットペーパー、ゴミ袋、シャンプー"></textarea>
+      <label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px;font-weight:600">
+        <input type="checkbox" id="kanryo-hoshu-nashi" style="width:20px;height:20px" onchange="document.getElementById('kanryo-hoshu').disabled=this.checked"> 補充なし
+      </label>
     </div>
     <div class="form-group">
       <label class="form-label">備考（任意）</label>
-      <input class="form-control" id="kanryo-memo" placeholder="例：備品補充済み">
+      <input class="form-control" id="kanryo-memo" placeholder="例：電球切れあり">
     </div>
-    <button class="modal-btn modal-btn-orange" onclick="submitKanryo()">清掃完了を報告</button>
+    <button class="modal-btn modal-btn-orange" style="background:#ff9500;color:#fff" onclick="submitKanryo()">清掃完了を報告</button>
     <button class="modal-btn modal-btn-cancel" onclick="closeModal('m-kanryo')">キャンセル</button>
   </div>
 </div>
-
-<!-- 清掃写真モーダル -->
-<div class="modal-bg" id="m-photo">
-  <div class="modal-sheet">
-    <div class="modal-handle"></div>
-    <div class="modal-title">📷 清掃写真</div>
-    <div id="photo-note" style="font-size:13px;color:var(--muted);margin:-4px 0 12px;line-height:1.6"></div>
-    <div id="photo-list"></div>
-    <input type="file" id="photo-input" accept="image/*" multiple style="display:none" onchange="onPhotoPicked(this)">
-    <div id="photo-error" style="display:none;color:#ff3b30;font-size:13px;margin:4px 0 0"></div>
-    <button class="modal-btn" id="photo-next-btn" style="background:#636366;color:#fff;display:none" onclick="photoGoTaikkin()">退勤へ進む</button>
-    <button class="modal-btn modal-btn-cancel" id="photo-trial-btn" style="display:none" onclick="photoTrialTaikkin()">今回は写真なしで退勤する（お試し期間）</button>
-    <button class="modal-btn modal-btn-cancel" onclick="closeModal('m-photo')">閉じる</button>
-  </div>
-</div>
+<datalist id="bukken-recent"></datalist>
 
 <!-- 退勤モーダル -->
 <div class="modal-bg" id="m-taikkin">
@@ -652,17 +601,6 @@ select.form-control { -webkit-appearance: none; }
   </div>
 </div>
 
-<!-- お知らせポップアップ（未確認分をまとめて表示） -->
-<div class="modal-bg" id="m-announcement">
-  <div class="modal-sheet">
-    <div class="modal-handle"></div>
-    <div class="modal-title">📢 お知らせ（未確認 <span id="announcement-count"></span>件）</div>
-    <div id="announcement-list" style="max-height:50vh;overflow-y:auto;margin-bottom:12px"></div>
-    <button class="modal-btn" style="background:var(--accent);color:#fff" onclick="confirmAnnouncements()">全て確認しました</button>
-  </div>
-</div>
-
-<!-- リンク設定モーダル -->
 <div class="modal-bg" id="m-link">
   <div class="modal-sheet">
     <div class="modal-handle"></div>
@@ -713,16 +651,6 @@ select.form-control { -webkit-appearance: none; }
 </div>
 
 <!-- Loading -->
-<!-- ☕ 休憩中画面（休憩終了を押すまで他の操作はできない） -->
-<div class="break-overlay" id="break-overlay">
-  <div class="bo-icon">☕</div>
-  <div class="bo-title">休憩中</div>
-  <div class="bo-sub" id="bo-start">開始 —:——</div>
-  <div class="bo-time" id="bo-elapsed">0分</div>
-  <button class="bo-end" onclick="submitKyukeiEnd()">🔄 休憩終了（業務に戻る）</button>
-  <button class="bo-mistake" id="bo-mistake" onclick="kyukeiMistake()">⚠ 間違えて押した（0分で戻す）</button>
-  <div class="bo-sub" style="font-size:12px;margin-top:8px">休憩終了を押すまで、ほかのボタンは使えません</div>
-</div>
 <div class="loading-overlay" id="loading">
   <div class="spinner"></div>
   <div class="loading-text" id="loading-text">送信中...</div>
@@ -733,29 +661,10 @@ select.form-control { -webkit-appearance: none; }
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
-// 📱 LINEの中のブラウザで開かれたら、いつものブラウザ（Safari/Chrome）で開き直す
-// （LINEの中だと記録が消えたり、写真の選択・送信が止まりやすいため）
-(function () {
-  if (!/\bLine\//i.test(navigator.userAgent)) return;
-  const u = new URL(location.href);
-  if (!u.searchParams.has('openExternalBrowser')) {
-    u.searchParams.set('openExternalBrowser', '1');
-    location.replace(u.toString());
-    return;
-  }
-  // それでもLINEの中のままなら案内を出す
-  document.addEventListener('DOMContentLoaded', function () {
-    const d = document.createElement('div');
-    d.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:9999;background:#e53935;color:#fff;padding:12px 14px;font-size:14px;font-weight:700;line-height:1.5;text-align:center';
-    d.innerHTML = '⚠ LINEの中で開いています<br>右上の「︙」→「ブラウザで開く」で開き直してください<br><span style="font-weight:400;font-size:12px">（このままだと記録が消えたり、写真が送れないことがあります）</span>';
-    document.body.appendChild(d);
-  });
-})();
 // ========== STATE ==========
 let GAS_URL = '';
 let currentStaff = '';
 let staffList = [];
-let plusMap = {};   // 🧽 物件ごとの次の追加清掃 { 物件: {item, no, total} }
 let bukkenList = [];
 let manualUrls = {};   // 物件名 -> マニュアルURL（manuals.jsonから読込）
 let todayLog = [];     // local records for today
@@ -776,28 +685,24 @@ function monthLbl(d) { return d.getFullYear()+'年'+MONTHS[d.getMonth()]; }
 
 // ========== PERSIST ==========
 // GAS URLを直接埋め込み（管理者が変更するだけで全員に反映）
-const FIXED_GAS_URL = 'https://script.google.com/macros/s/AKfycbxHG7L7Gr8AorV5vm_yqKsINpl3Xfyi-9eQIzRnMAXJd_ZH73tGREiiOyPfMlsDiOHj3w/exec';
+// ↓ 東京用スプレッドシートに紐づくGASのデプロイURL（…/exec）を ' ' の間に貼る
+const FIXED_GAS_URL = 'https://script.google.com/macros/s/AKfycbwPuyRQQhyk3VIs6pcdRH9Cp1hheRdNaryyAGPwwDGo3Imd1ZIwRhBZRWyB8AwZMX9-/exec';
 
 function save() {
-  localStorage.setItem('cos_url', GAS_URL);
-  localStorage.setItem('cos_staff', currentStaff);
-  localStorage.setItem('cos_log_'+today(), JSON.stringify(todayLog));
-  localStorage.setItem('cos_bukken', JSON.stringify(bukkenList));
-  localStorage.setItem('cos_staff_list', JSON.stringify(staffList));
-  localStorage.setItem('cos_plus', JSON.stringify(plusMap));
+  localStorage.setItem('costk_url', GAS_URL);
+  localStorage.setItem('costk_staff', currentStaff);
+  localStorage.setItem('costk_log_'+today(), JSON.stringify(todayLog));
+  localStorage.setItem('costk_bukken', JSON.stringify(bukkenList));
+  localStorage.setItem('costk_staff_list', JSON.stringify(staffList));
 }
 function load() {
   // 固定URLを優先（管理者が変更するだけで全員に反映）
   GAS_URL = FIXED_GAS_URL;
-  localStorage.setItem('cos_url', FIXED_GAS_URL);
-  currentStaff = localStorage.getItem('cos_staff') || '';
-  todayLog = JSON.parse(localStorage.getItem('cos_log_'+today()) || '[]');
-  bukkenList = JSON.parse(localStorage.getItem('cos_bukken') || '[]');
-  staffList = JSON.parse(localStorage.getItem('cos_staff_list') || '[]');
-  try { plusMap = JSON.parse(localStorage.getItem('cos_plus') || '{}') || {}; } catch (e) { plusMap = {}; }
-  loadPhotoStatus();
-  try { propTasks = JSON.parse(localStorage.getItem('cos_prop_tasks') || '{}'); } catch (e) { propTasks = {}; }
-  loadPropTasks();
+  localStorage.setItem('costk_url', FIXED_GAS_URL);
+  currentStaff = localStorage.getItem('costk_staff') || '';
+  todayLog = JSON.parse(localStorage.getItem('costk_log_'+today()) || '[]');
+  bukkenList = JSON.parse(localStorage.getItem('costk_bukken') || '[]');
+  staffList = JSON.parse(localStorage.getItem('costk_staff_list') || '[]');
 }
 
 // ========== TOAST ==========
@@ -1094,9 +999,7 @@ function goSetup() {
 function initApp() {
   const now = new Date();
   document.getElementById('tb-name').textContent = currentStaff;
-  showMyRank();
   document.getElementById('tb-date').textContent = now.getFullYear()+'年'+MONTHS[now.getMonth()]+now.getDate()+'日（'+DAYS[now.getDay()]+'）';
-  loadBukkenInfo();
   shiftMonth = new Date(now.getFullYear(), now.getMonth(), 1);
   histMonth = new Date(now.getFullYear(), now.getMonth(), 1);
   payMonth  = new Date(now.getFullYear(), now.getMonth() - 1, 1);
@@ -1114,205 +1017,14 @@ async function autoSync() {
     if (res.ok) {
       staffList = res.staff || [];
       bukkenList = res.bukken || [];
-      if (res.plus) plusMap = res.plus;
       populateBukkenSelects();
       save();
-      showMyRank();
     }
   } catch(e) {}
 }
 
-// 自分の★（月間シートの★2〜★5）を名前の横に出す
-function showMyRank() {
-  const el = document.getElementById('tb-rank');
-  if (!el) return;
-  const info = staffList.find(s => s.name === currentStaff) || {};
-  const r = Number(info.rank) || 0;
-  el.textContent = r > 0 ? '★' + r : '';
-}
-
-const HOSHU_ITEMS = [
-  '補充なし','シャンプー','コンディショナー','ボディソープ','キレイキレイ','キュキュット',
-  'バスマジックリン','トイレマジックリン','マイペット','アタック','カビキラー',
-  'ゴミ袋大','ゴミ袋小','ゴミ袋90ℓ（さくらの外用！）','台所用ネット',
-  '箱ティッシュ','トイレットペーパー','トイレシート','コロコロ',
-  '食器用スポンジ','風呂用スポンジ','セスキ詰め替え','クエン酸詰め替え','ジフ',
-  'クイックルワイパーウェット','クイックルワイパードライ',
-  'セスキ本体','クエン酸本体','クイックルワイパー本体',
-  'キレイキレイ本体','キュキュット本体','バスマジックリン本体',
-  'トイレマジックリン本体','マイペット本体','アタック本体（※ホストプラスは不要）',
-  'ブラシ','コロコロ本体','単三電池','単四電池','電球','その他'
-];
-
-// ===== 物件別の補充チェック表 =====
-// match   ：物件名にこの文字が入っていれば、この表を使う（全角半角・大文字小文字は気にしない）
-// items   ：アプリの「補充依頼」で選べる物（通常補充依頼）
-// discord ：補充依頼ではなく、大倉宛にディスコード「┣💬｜現場共有・引き継ぎ窓」へ投げる物
-// note    ：表の上に出す注意
-// ここに無い物件は、今まで通りの補充表（HOSHU_ITEMS）
-const HOSHU_DISCORD_CH = '大倉宛にディスコード「┣💬｜現場共有・引き継ぎ窓」へ';
-const HOSHU_CLEAN_ONLY = ['補充なし','マイペット','セスキ','クエン酸','トイレシート','バスマジックリン','トイレマジックリン'];
-const HOSHU_BY_BUKKEN = [
-  { match:['十三'],
-    note:'物件に今残っている物は全部使ってOK。混ざるので先に使い切ってください。なくなったら、うちの備品を置いてください',
-    items:['補充なし','トイレットペーパー','箱ティッシュ','洗濯洗剤','食器洗剤','手洗い洗剤','ゴミ袋',
-           'シャンプー類','スポンジ','排水溝ネット','単三電池','単四電池','電球'],
-    discord:['お菓子','柔軟剤','コーヒー','キッチンペーパー','調味料','水','スリッパ','歯ブラシ','テーブルクロスの洗濯代'] },
-  { match:['ナルト'],
-    note:'補充依頼は清掃備品だけです',
-    items:['補充なし','マイペット','セスキ','クエン酸','トイレシート'],
-    discord:['シャンプー','コンディショナー','ボディソープ','ハンドソープ','トイレットペーパー','ティッシュ','ゴミ袋',
-             '排水溝ネット','洗濯洗剤','クイックルワイパーシート','ハンドタオルペーパー','コーヒーカプセル',
-             'アメニティ系（コットン・櫛・歯ブラシ・ボディタオル）','バスマジックリン','トイレマジックリン','食器洗剤'] },
-  { match:['山王'],
-    items:HOSHU_ITEMS,
-    discord:['歯ブラシ','剃刀','サランラップ','アルミホイル','キッチンペーパー','割り箸','アロマオイル','消毒液','ブルーレット'] },
-  { match:['小路東'],
-    note:'補充依頼は清掃備品だけです。清掃備品以外はすべてオーナー様の手配です',
-    items:HOSHU_CLEAN_ONLY,
-    discord:['ゴミ袋45L','ティッシュペーパー','シャンプー','コンディショナー','ボディソープ','食器洗剤','洗濯洗剤',
-             '無印良品の基礎化粧品','メイク落とし','スリッパ','歯ブラシ','剃刀',
-             'ハンドソープ','キッチンネット','トイレットペーパー','ゴミ袋小','手消毒アルコール'] },
-  { match:['KISHI-BASE','KISHIBASE','岸ベース'],   // 物件名は kishi-base-303（「岸」だけだと OPT１岸里 も拾うので使わない）
-    note:'補充依頼は清掃備品だけです',
-    items:HOSHU_CLEAN_ONLY,
-    discord:['ホットケーキミックス1袋','飴','アルフォート（一旦停止）','お茶パック','紅茶パック','キッチンダスター2枚',
-             'キッチンスポンジ','救急キット','綿棒','コットン','ソルト','ブラックペッパー','オリーブオイル',
-             'フレグランスオイル','ウェットティッシュ'] },
-  { match:['日商'],
-    note:'トイレットペーパー：各トイレ3個（予備2＋ホルダー1）／ゴミ袋：10枚／使い捨てスリッパ：5枚／歯ブラシ：5本／キレイキレイ・キュキュット・シャンプー類・アタック：8割（アタックは1本予備）／台所用ネット・新品ダスター1枚',
-    items:['補充なし',{h:'ゲスト用備品'},
-      'トイレットペーパー','ゴミ袋大','ゴミ袋小','箱ティッシュ',
-      'キレイキレイ','キュキュット','シャンプー','コンディショナー','ボディソープ','アタック',
-      '歯ブラシ','使い捨てスリッパ','台所用ネット','ダスター',
-      {h:'掃除用品'},'セスキ詰め替え','クエン酸詰め替え','マイペット','バスマジックリン','トイレマジックリン','カビキラー','ジフ',
-      '食器用スポンジ','風呂用スポンジ','クイックルワイパーウェット','クイックルワイパードライ','コロコロ','ブラシ',
-      {h:'その他'},'単三電池','単四電池','電球','その他'] },
-  { match:['NANIWA','なにわ','ナニワ'],
-    note:'セスキ・マイペット・クエン酸以外の備品は先方（オーナー）の補充です。足りない物は【補充依頼】ではなく【社員報告窓】で共有してください',
-    items:['補充なし','セスキ詰め替え','マイペット','クエン酸詰め替え'] },
-  // 海遊館：マニュアル本体がGitHubに無いため、まだ通常の表
-];
-
-function hoshuSetOf(bukken) {
-  const n = normalizeBukkenName(bukken || '');
-  if (!n) return null;
-  return HOSHU_BY_BUKKEN.find(x => x.match.some(m => n.includes(normalizeBukkenName(m)))) || null;
-}
-
-function hoshuBox_(id, css) {
-  let el = document.getElementById(id);
-  if (!el) {
-    el = document.createElement('div');
-    el.id = id;
-    el.style.cssText = 'font-size:12px;line-height:1.6;border-radius:10px;padding:8px 10px;margin-top:4px;' + css;
-    const box = document.getElementById('kanryo-hoshu-checks');
-    box.parentNode.insertBefore(el, box);
-  }
-  return el;
-}
-
-// 清掃完了モーダルの補充チェック表を、選んだ物件に合わせて出し直す
-function renderKanryoHoshu() {
-  const isCH = ['ｸﾘｰﾅｰｽﾞﾊｲ','クリーナーズハイ','クリIナIズハイ'].includes(currentStaff);
-  const bukken = (document.getElementById('kanryo-bukken') || {}).value || '';
-  const set = isCH ? null : hoshuSetOf(bukken);
-  renderHoshuChecks('kanryo-hoshu-checks', isCH ? CLEANERS_HIGH_HOSHU_ITEMS : (set ? set.items : HOSHU_ITEMS));
-  const noteEl = hoshuBox_('kanryo-hoshu-note', 'color:#8a5a00;background:#fff7e0;border:1px solid #f0d58a');
-  noteEl.style.display = set && set.note ? 'block' : 'none';
-  noteEl.textContent = set && set.note ? '📦 ' + set.note : '';
-  const dcEl = hoshuBox_('kanryo-hoshu-discord', 'color:#9b1c1c;background:#fdecec;border:1px solid #f3b4b4');
-  const dc = set && set.discord ? set.discord : [];
-  dcEl.style.display = dc.length ? 'block' : 'none';
-  dcEl.innerHTML = dc.length
-    ? '<b>💬 下の物は補充依頼ではなく、' + HOSHU_DISCORD_CH + '</b><br>' + dc.join('・')
-    : '';
-  const other = document.getElementById('kanryo-hoshu-other');
-  if (other) { other.value = ''; other.style.display = 'none'; }
-}
-
-// ｸﾘｰﾅｰｽﾞﾊｲ専用 補充選択肢（Blues／OPT）
-const CLEANERS_HIGH_HOSHU_ITEMS = ['シャンプー','コンディショナー','ボディソープ','補充なし','その他'];
-
-// ｸﾘｰﾅｰｽﾞﾊｲ専用物件リスト
-const CLEANERS_HIGH_BUKKEN = [
-  'Blues２F','Blues３F','Blues４F','Blues５F','Blues６F','Blues７F','Blues８F','Blues９F',
-  'OPT１岸里','OPT２伝法戸建て','OPT３田辺1･2階','OPT４田辺３階',
-  'OPT５田辺駅４階','OPT６田辺５階','OPT７伝法戸建て','OPT８粉浜戸建て'
-];
-
-function getFilteredBukken() {
-  const isCleanersHigh = ['ｸﾘｰﾅｰｽﾞﾊｲ','クリーナーズハイ','クリIナIズハイ'].includes(currentStaff);
-  if (isCleanersHigh) {
-    return bukkenList.filter(b => {
-      const name = b.name;
-      return name.includes('Blues') || name.includes('OPT') ||
-             name.includes('Ｂｌｕｅｓ') || name.includes('ＯＰＴ');
-    });
-  }
-  // ｸﾘｰﾅｰｽﾞﾊｲ以外のメンバーがBlues／OPTへ行くこともあるため、
-  // マスタ一覧に含まれていなくても選択肢に必ず出るよう補完する
-  const existingNames = new Set(bukkenList.map(b => b.name));
-  const extra = CLEANERS_HIGH_BUKKEN
-    .filter(name => !existingNames.has(name))
-    .map(name => ({ name }));
-  return [...bukkenList, ...extra];
-}
-
-function populateBukkenSelects() {
-  const filtered = getFilteredBukken();
-  const opts = filtered.map(b => `<option value="${b.name}">${b.name}</option>`).join('');
-  ['shukkin-bukken','kaisho-bukken','kanryo-bukken','taikkin-bukken'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.innerHTML = '<option value="">選択してください</option>' + opts;
-  });
-  // 補充チェックボックス（清掃完了モーダル）※ｸﾘｰﾅｰｽﾞﾊｲはBlues/OPT専用の5項目
-  const isCleanersHighInit = ['ｸﾘｰﾅｰｽﾞﾊｲ','クリーナーズハイ','クリIナIズハイ'].includes(currentStaff);
-  renderHoshuChecks('kanryo-hoshu-checks', isCleanersHighInit ? CLEANERS_HIGH_HOSHU_ITEMS : HOSHU_ITEMS);
-  // 補充チェックボックス（退勤モーダル）
-  renderHoshuChecks('hoshu-checks');
-}
-
-function renderHoshuChecks(containerId, items) {
-  const el = document.getElementById(containerId);
-  if (!el) return;
-  const list = items || HOSHU_ITEMS;
-  el.innerHTML = list.map(item => (item && item.h) ? `
-    <div style="grid-column:1/-1;font-size:12px;font-weight:700;color:var(--muted);margin-top:6px">${item.h}</div>` : `
-    <label class="hoshu-item" onclick="toggleHoshu(this)">
-      <div class="hoshu-check">✓</div>
-      <span>${item}</span>
-    </label>`).join('');
-}
-
-function toggleHoshu(el) {
-  const isNashi = el.querySelector('span').textContent === '補充なし';
-  const container = el.closest('[id$="-hoshu-checks"]') || el.parentElement;
-  if (isNashi) {
-    container.querySelectorAll('.hoshu-item').forEach(i => i.classList.remove('checked'));
-    el.classList.add('checked');
-  } else {
-    container.querySelectorAll('.hoshu-item').forEach(i => {
-      if (i.querySelector('span').textContent === '補充なし') i.classList.remove('checked');
-    });
-    el.classList.toggle('checked');
-  }
-  syncHoshuOther();
-}
-
-// 「その他」にチェックがある時だけ、中身の入力欄を出す
-function syncHoshuOther() {
-  const other = document.getElementById('kanryo-hoshu-other');
-  if (!other) return;
-  const on = [...document.querySelectorAll('#kanryo-hoshu-checks .hoshu-item.checked span')].some(x => x.textContent === 'その他');
-  other.style.display = on ? 'block' : 'none';
-  if (on) other.focus();
-}
-
-function getCheckedHoshu(containerId) {
-  return [...document.querySelectorAll(`#${containerId} .hoshu-item.checked`)]
-    .map(el => el.querySelector('span').textContent).join('、');
-}
+// 東京版：物件は手入力なのでプルダウンは作らない（呼び出し元との互換用に残置）
+function populateBukkenSelects() {}
 
 // ========== HOME ==========
 function getAppState() {
@@ -1327,76 +1039,34 @@ function renderHome() {
   const st = getAppState();
   const shukkin = todayLog.find(l => l.kind === '出勤');
   const taikkin = todayLog.find(l => l.kind === '退勤');
-  const cleans = todayLog.filter(l => l.kind === '清掃完了').length;
 
   // Status card
   const card = document.getElementById('status-card');
   card.className = 'status-card' + (st==='working'?' working':st==='done'?' done':'');
   document.getElementById('sc-label').textContent = st==='idle'?'本日の状態':st==='working'?'勤務中':'退勤済み';
-  document.getElementById('sc-main').textContent = st==='idle'?'未出勤':st==='working'?'清掃中 🧹':'お疲れさまでした！';
+  document.getElementById('sc-main').textContent = st==='idle'?'未出勤':st==='working'?'勤務中 💼':'お疲れさまでした！';
   document.getElementById('sc-in').textContent = shukkin ? shukkin.time : '—:——';
-  document.getElementById('sc-clean').textContent = cleans+'件';
   document.getElementById('sc-out').textContent = taikkin ? taikkin.time : '—:——';
 
-  // Action buttons
+  // Action buttons（東京版：出勤・退勤・清掃開始・清掃完了・休憩開始・休憩終了）
   const grid = document.getElementById('action-grid');
   const canWork = st === 'working';
   const canStart = st === 'idle';
-  const isCleanersHigh = ['ｸﾘｰﾅｰｽﾞﾊｲ','クリーナーズハイ','クリIナIズハイ'].includes(currentStaff);
-  const kyukeiLocked = kyukeiLockLeft();
-  updateBreakOverlay();
-
-  if (isCleanersHigh) {
-    grid.innerHTML = `
-      <button class="action-btn ab-kaisho" onclick="openModal('m-kaisho')">
-        <div class="action-btn-icon">🔑</div>
-        <div class="action-btn-label">清掃開始</div>
-        <div class="action-btn-sub">物件に入室</div>
-      </button>
-      <button class="action-btn ab-kanryo" onclick="openModal('m-kanryo')">
-        <div class="action-btn-icon">✅</div>
-        <div class="action-btn-label">清掃完了</div>
-        <div class="action-btn-sub">物件を退室</div>
-      </button>`;
-  } else {
-    grid.innerHTML = `
-      <button class="action-btn ${canStart?'ab-shukkin':'ab-disabled'}" onclick="${canStart?'openModal(\'m-shukkin\')':''}">
-        <div class="action-btn-icon">🌅</div>
-        <div class="action-btn-label">出勤</div>
-        <div class="action-btn-sub">勤務開始を報告</div>
-      </button>
-      <button class="action-btn ${canWork?'ab-taikkin':'ab-disabled'}" onclick="${canWork?'openTaikkin()':''}">
-        <div class="action-btn-icon">🌙</div>
-        <div class="action-btn-label">退勤</div>
-        <div class="action-btn-sub">交通費も入力</div>
-      </button>
-      <button class="action-btn ${canWork?'ab-kaisho':'ab-disabled'}" onclick="${canWork?'openModal(\'m-kaisho\')':''}">
-        <div class="action-btn-icon">🔑</div>
-        <div class="action-btn-label">清掃開始</div>
-        <div class="action-btn-sub">物件に入室</div>
-      </button>
-      <button class="action-btn ${canWork?'ab-kanryo':'ab-disabled'}" onclick="${canWork?'openModal(\'m-kanryo\')':''}">
-        <div class="action-btn-icon">✅</div>
-        <div class="action-btn-label">清掃完了</div>
-        <div class="action-btn-sub">物件を退室</div>
-      </button>
-      <button class="action-btn ${canWork&&!kyukeiLocked?'':'ab-disabled'}" style="grid-column:1/-1;${canWork&&!kyukeiLocked?'background:#ff9500;color:#fff;':''}" onclick="${canWork?'submitKyukeiStart()':''}">
-        <div class="action-btn-icon">☕</div>
-        <div class="action-btn-label">休憩開始</div>
-        <div class="action-btn-sub">${kyukeiLocked?'出勤から'+KYUKEI_LOCK_MIN+'分は押せません（あと'+kyukeiLocked+'分）':'押すと休憩中の画面になります'}</div>
-      </button>`;
-  }
-
-  // 清掃写真ボタン（今日の清掃完了がある時だけ）
-  const photoBk = photoBukkenToday();
-  if (photoBk.length) {
-    const pend = photoPending().length;
-    grid.innerHTML += `
-      <button class="action-btn" style="grid-column:1/-1;background:${pend?'#ff3b30':'#34c759'};color:#fff;align-items:center;flex-direction:row;justify-content:center" onclick="openPhotoModal(false)">
-        <div class="action-btn-icon" style="margin:0">📷</div>
-        <div class="action-btn-label">清掃写真　${pend?'未アップ '+pend+'件':'全物件アップ済み'}</div>
-      </button>`;
-  }
+  const onBreak = canWork && isOnBreak_();
+  const cleaning = openCleaning_();
+  const b = (on, cls, style, click, icon, label, sub) => `
+    <button class="action-btn ${on?cls:'ab-disabled'}" style="${on?style:''}" onclick="${on?click:''}">
+      <div class="action-btn-icon">${icon}</div>
+      <div class="action-btn-label">${label}</div>
+      <div class="action-btn-sub">${sub}</div>
+    </button>`;
+  grid.innerHTML =
+    b(canStart, 'ab-shukkin', '', "openModal('m-shukkin')", '🌅', '出勤', '勤務開始を報告') +
+    b(canWork && !onBreak && !cleaning, 'ab-taikkin', '', "openModal('m-taikkin')", '🌙', '退勤', cleaning ? '清掃完了を先に' : '勤務終了を報告') +
+    b(canWork && !onBreak, '', 'background:#34c759;color:#fff', "openModal('m-kaisho')", '🧹', '清掃開始', '物件に着いたら') +
+    b(canWork && !onBreak && !!cleaning, '', 'background:#ff9500;color:#fff', "openModal('m-kanryo')", '✅', '清掃完了', cleaning ? cleaning : '清掃中の物件なし') +
+    b(canWork && !onBreak, '', 'background:#af52de;color:#fff', 'submitKyukeiStart()', '☕', '休憩開始', '休憩に入る') +
+    b(canWork && onBreak, '', 'background:#5856d6;color:#fff', 'submitKyukeiEnd()', '🔄', '休憩終了', '業務に戻る');
 
   // Today log
   const logEl = document.getElementById('today-log');
@@ -1428,55 +1098,78 @@ async function submitShukkin() {
       save(); closeModal('m-shukkin'); renderHome();
       toast('✅ 出勤を記録しました');
       await sendDiscord(`━━━━━━━━━━━━\n🟦 出勤\n👤 名前：${currentStaff}\n🕐 時刻：${time}\n━━━━━━━━━━━━`);
-      checkAnnouncement();
     } else { toast('❌ エラー: '+res.error, 3000); }
   } catch(e) { toast('❌ 通信エラー', 3000); } finally { hideLoading(); }
 }
 
-// 出勤後に、未確認の「お知らせ」を全部まとめてポップアップ表示する
-let _pendingAnnouncementItems = [];
-async function checkAnnouncement() {
+// ===== 清掃開始・完了（東京版：物件と補充は手入力）=====
+// 休憩中か（最後の休憩開始のあとに休憩終了がない）
+function isOnBreak_() {
+  const s = todayLog.filter(l => l.kind === '休憩開始').length;
+  const e = todayLog.filter(l => l.kind === '休憩終了').length;
+  return s > e;
+}
+// 清掃開始して、まだ完了していない最後の物件（なければ ''）
+function openCleaning_() {
+  const done = todayLog.filter(l => l.kind === '清掃完了').map(l => l.bukken);
+  const started = todayLog.filter(l => l.kind === '清掃開始').map(l => l.bukken);
+  const left = started.filter(b => { const i = done.indexOf(b); if (i >= 0) { done.splice(i, 1); return false; } return true; });
+  return left.length ? left[left.length - 1] : '';
+}
+// 入力した物件名を覚えておき、次から候補に出す（最大40件）
+function recentBukken_() { try { return JSON.parse(localStorage.getItem('costk_recent_bukken') || '[]'); } catch (e) { return []; } }
+function rememberBukken_(name) {
+  const list = recentBukken_().filter(x => x !== name);
+  list.unshift(name);
+  try { localStorage.setItem('costk_recent_bukken', JSON.stringify(list.slice(0, 40))); } catch (e) {}
+}
+function fillBukkenRecent_() {
+  const dl = document.getElementById('bukken-recent');
+  if (dl) dl.innerHTML = recentBukken_().map(x => `<option value="${String(x).replace(/"/g, '&quot;')}">`).join('');
+}
+
+async function submitKaisho() {
+  const bukken = (document.getElementById('kaisho-bukken').value || '').trim();
+  const time = document.getElementById('kaisho-time').value || nowTime();
+  if (!bukken) { toast('物件名を入力してください'); document.getElementById('kaisho-bukken').focus(); return; }
+  showLoading('清掃開始を記録中...');
   try {
-    const res = await gasGet({ type: 'announcements', staff: currentStaff });
-    if (res.ok && res.items && res.items.length > 0) {
-      _pendingAnnouncementItems = res.items;
-      document.getElementById('announcement-count').textContent = res.items.length;
-      const listEl = document.getElementById('announcement-list');
-      listEl.innerHTML = res.items.map(it => {
-        const d = new Date(it.ts);
-        const dateStr = isNaN(d) ? '' : (d.getMonth()+1) + '/' + d.getDate();
-        const safeMsg = String(it.message).replace(/</g,'&lt;').replace(/>/g,'&gt;');
-        return `<div style="padding:10px 0;border-bottom:1px solid var(--border)">
-          <div style="font-size:11px;color:var(--muted);margin-bottom:4px">${dateStr}</div>
-          <div style="white-space:pre-wrap;font-size:14px;line-height:1.6">${safeMsg}</div>
-        </div>`;
-      }).join('');
-      openModal('m-announcement');
-    }
-  } catch(e) { /* 取得失敗時は何も表示しない */ }
+    const res = await gasPost({ type:'kintai', staff:currentStaff, date:today(), kind:'清掃開始', time, bukken });
+    if (res.ok) {
+      todayLog.push({ kind:'清掃開始', time, bukken, date:today() });
+      rememberBukken_(bukken);
+      save(); closeModal('m-kaisho'); renderHome();
+      toast('🧹 清掃開始を記録しました');
+      await sendDiscord(`━━━━━━━━━━━━\n🟩 清掃開始\n👤 名前：${currentStaff}\n📍 物件名：${bukken}\n🕐 時刻：${time}\n━━━━━━━━━━━━`);
+    } else { toast('❌ エラー: '+res.error, 3000); }
+  } catch(e) { toast('❌ 通信エラー', 3000); } finally { hideLoading(); }
 }
 
-async function confirmAnnouncements() {
-  const latestTs = _pendingAnnouncementItems.length
-    ? _pendingAnnouncementItems[_pendingAnnouncementItems.length - 1].ts
-    : '';
+async function submitKanryo() {
+  const bukken = (document.getElementById('kanryo-bukken').value || '').trim();
+  const time = document.getElementById('kanryo-time').value || nowTime();
+  const nashi = document.getElementById('kanryo-hoshu-nashi').checked;
+  const hoshuText = (document.getElementById('kanryo-hoshu').value || '').trim().replace(/\s*\n+\s*/g, '、');
+  const memo = (document.getElementById('kanryo-memo').value || '').trim();
+  if (!bukken) { toast('物件名を入力してください'); document.getElementById('kanryo-bukken').focus(); return; }
+  if (!nashi && !hoshuText) { toast('補充を入力するか「補充なし」にチェックしてください', 3000); return; }
+  const hoshu = nashi ? '補充なし' : hoshuText;
+  showLoading('清掃完了を記録中...');
   try {
-    await gasPost({ type: 'confirm_announcements', staff: currentStaff, latestTs });
-  } catch(e) {}
-  closeModal('m-announcement');
+    const res = await gasPost({ type:'kintai', staff:currentStaff, date:today(), kind:'清掃完了', time, bukken, hoshu, memo });
+    if (res.ok) {
+      todayLog.push({ kind:'清掃完了', time, bukken, hoshu, memo, date:today() });
+      rememberBukken_(bukken);
+      save(); closeModal('m-kanryo'); renderHome();
+      toast('✅ 清掃完了を記録しました');
+      await sendDiscord(`━━━━━━━━━━━━\n✅ 清掃完了\n👤 名前：${currentStaff}\n📍 物件名：${bukken}\n📦 補充：${hoshu}${memo ? '\n📝 備考：' + memo : ''}\n🕐 時刻：${time}\n━━━━━━━━━━━━`);
+    } else { toast('❌ エラー: '+res.error, 3000); }
+  } catch(e) { toast('❌ 通信エラー', 3000); } finally { hideLoading(); }
 }
 
-// Discord Webhook URL（ここを新しいURLに変更する）
-const DISCORD_WEBHOOK = 'https://discord.com/api/webhooks/1507697835896868974/KI4P3u92jvkyStjOA_1KBJfOlhthZKW6ao5SP8Xbd0akSIMGSOZaYZi9xJYxgrxYhP6g';
+// 東京用DiscordのWebhook URL を ' ' の間に貼る（空のままならDiscordには送らない）
+const DISCORD_WEBHOOK = 'https://discord.com/api/webhooks/1579036372398903298/MLtg7gmZB9GZsw10xTNIUQ51ut2W9sVFYUm7VWGCLoUSuIRhT1fC_8NPhW7IqPomt8u7';
 
-// リネン未完成の通知を別チャンネルにも送る（そのチャンネルのウェブフックURL。空なら送らない）
-const LINEN_WEBHOOK = 'https://discord.com/api/webhooks/1567820861384302682/txMLv1dYuGd6m2ZdtfmA6Fkg8RCzrvoIZ_A4OK-229R_JdI1fGAi10HoBMyBKcjlSxIj';
-// 清掃写真（アップした写真）の通知を別チャンネルにも送る
-const PHOTO_WEBHOOK = 'https://discord.com/api/webhooks/1568959226678612008/tmAqW1iisVX5Zl3XuVn8ExF8ZnCrmmB7h4mm7nZQMR72pcZ38YOxC70TXK3NdMs1g58w';
-async function sendDiscordTo(url, message) {
-  if (!url) return;
-  try { await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ content: message }) }); } catch (e) {}
-}
 async function sendDiscord(message) {
   if (!DISCORD_WEBHOOK) return;
   try {
@@ -1488,73 +1181,7 @@ async function sendDiscord(message) {
   } catch(e) {}
 }
 
-async function submitKaisho() {
-  const bukken = document.getElementById('kaisho-bukken').value;
-  const time   = document.getElementById('kaisho-time').value || nowTime();
-  const memo   = document.getElementById('kaisho-memo').value;
-  if (!bukken) { toast('物件を選択してください'); return; }
-  const kt = propTasksOf(bukken);
-  if (kt.notes.length && !document.getElementById('kaisho-task-ok')?.checked) { toast('⚠️ 物件の注意事項を確認して、チェックを入れてください', 3000); return; }
-  showLoading('清掃開始を記録中...');
-  try {
-    const res = await gasPost({ type:'kintai', staff:currentStaff, date:today(), kind:'清掃開始', time, bukken, memo });
-    if (res.ok) {
-      todayLog.push({ kind:'清掃開始', time, bukken, memo, date:today() });
-      save(); closeModal('m-kaisho'); renderHome();
-      toast('✅ 清掃開始を記録しました');
-      await sendDiscord(`━━━━━━━━━━━━\n🏠 清掃開始\n👤 名前：${currentStaff}\n📍 物件名：${bukken}\n🕐 時刻：${time}\n━━━━━━━━━━━━`);
-    } else { toast('❌ エラー: '+res.error, 3000); }
-  } catch(e) { toast('❌ 通信エラー', 3000); } finally { hideLoading(); }
-}
-
-// ========== ☕ 休憩 ==========
-const KYUKEI_LOCK_MIN = 15;   // 出勤してからこの分数は休憩開始を押せない（出勤と同時の押し間違い防止）
-function hmToMins(t) { const [h,m] = String(t||'0:0').split(':').map(Number); return (h||0)*60 + (m||0); }
-function nowMins() { const n = new Date(); return n.getHours()*60 + n.getMinutes(); }
-// 出勤から何分たっていないか（押せない残り分。0なら押せる）
-function kyukeiLockLeft() {
-  const sh = todayLog.find(l => l.kind === '出勤');
-  if (!sh) return 0;
-  const left = KYUKEI_LOCK_MIN - (nowMins() - hmToMins(sh.time));
-  return left > 0 ? left : 0;
-}
-// 今休憩中か（最後の休憩記録が「休憩開始」）
-function currentBreak() {
-  const bs = todayLog.filter(l => l.kind === '休憩開始' || l.kind === '休憩終了');
-  const last = bs[bs.length - 1];
-  return (last && last.kind === '休憩開始' && getAppState() === 'working') ? last : null;
-}
-let _breakTimer = null;
-function updateBreakOverlay() {
-  const ov = document.getElementById('break-overlay');
-  if (!ov) return;
-  const b = currentBreak();
-  if (!b) {
-    ov.classList.remove('open');
-    if (_breakTimer) { clearInterval(_breakTimer); _breakTimer = null; }
-    return;
-  }
-  const draw = () => {
-    let el = nowMins() - hmToMins(b.time); if (el < 0) el += 1440;
-    document.getElementById('bo-start').textContent = '開始 ' + b.time;
-    document.getElementById('bo-elapsed').textContent = (el >= 60 ? Math.floor(el/60) + '時間' : '') + (el % 60) + '分';
-    document.getElementById('bo-mistake').style.display = el <= 3 ? 'inline-block' : 'none';  // 押して3分以内だけ
-  };
-  draw();
-  ov.classList.add('open');
-  if (!_breakTimer) _breakTimer = setInterval(draw, 15000);
-}
-// 間違えて押した → すぐ休憩終了（0分）にして、メモに「誤操作」を残す
-function kyukeiMistake() {
-  if (!confirm('間違えて押した休憩を取り消しますか？\n（休憩0分として記録されます）')) return;
-  submitKyukeiEnd('誤操作');
-}
-
 async function submitKyukeiStart() {
-  if (getAppState() !== 'working') return;
-  if (currentBreak()) { updateBreakOverlay(); return; }
-  const lock = kyukeiLockLeft();
-  if (lock) { toast('⏳ 出勤から' + KYUKEI_LOCK_MIN + '分は休憩を押せません（あと' + lock + '分）', 3000); return; }
   showLoading('休憩開始を記録中...');
   try {
     const res = await gasPost({ type:'kintai', staff:currentStaff, date:today(), kind:'休憩開始', time:nowTime(), bukken:'', kyukei:0, transport:0, parking:0, distance:0, bihin:0, memo:'' });
@@ -1566,48 +1193,15 @@ async function submitKyukeiStart() {
   } catch(e) { toast('❌ 通信エラー', 3000); } finally { hideLoading(); }
 }
 
-async function submitKyukeiEnd(memo) {
-  memo = (typeof memo === 'string') ? memo : '';
-  const b = currentBreak();
-  // 誤操作のときは開始と同じ時刻で終了（＝0分）
-  const endTime = (memo === '誤操作' && b) ? b.time : nowTime();
+async function submitKyukeiEnd() {
   showLoading('休憩終了を記録中...');
   try {
-    const res = await gasPost({ type:'kintai', staff:currentStaff, date:today(), kind:'休憩終了', time:endTime, bukken:'', kyukei:0, transport:0, parking:0, distance:0, bihin:0, memo:memo });
+    const res = await gasPost({ type:'kintai', staff:currentStaff, date:today(), kind:'休憩終了', time:nowTime(), bukken:'', kyukei:0, transport:0, parking:0, distance:0, bihin:0, memo:'' });
     if (res.ok) {
-      todayLog.push({ kind:'休憩終了', time:endTime, date:today(), memo:memo });
-      save(); renderHome(); toast(memo === '誤操作' ? '↩ 休憩を取り消しました（0分）' : '🔄 休憩終了を記録しました');
-      await sendDiscord(`━━━━━━━━━━━━\n🔄 休憩終了${memo === '誤操作' ? '（押し間違い・0分）' : ''}\n👤 名前：${currentStaff}\n🕐 時刻：${endTime}\n━━━━━━━━━━━━`);
+      todayLog.push({ kind:'休憩終了', time:nowTime(), date:today() });
+      save(); renderHome(); toast('🔄 休憩終了を記録しました');
+      await sendDiscord(`━━━━━━━━━━━━\n🔄 休憩終了\n👤 名前：${currentStaff}\n🕐 時刻：${nowTime()}\n━━━━━━━━━━━━`);
     } else { toast('❌ エラー: ' + res.error, 3000); }
-  } catch(e) { toast('❌ 通信エラー', 3000); } finally { hideLoading(); }
-}
-
-async function submitKanryo() {
-  const bukken = document.getElementById('kanryo-bukken').value;
-  const time   = document.getElementById('kanryo-time').value || nowTime();
-  const memo   = document.getElementById('kanryo-memo').value;
-  let hoshu   = getCheckedHoshu('kanryo-hoshu-checks');
-  if (!bukken) { toast('物件を選択してください'); return; }
-  if (!hoshu) { toast('補充項目を選択してください（「補充なし」でも可）'); return; }
-  // 「その他」は、入力された中身に置き換える（Discord・翌日シフトにも中身が出る）
-  if (hoshu.split('、').includes('その他')) {
-    const otherText = (document.getElementById('kanryo-hoshu-other').value || '').trim();
-    if (!otherText) { toast('「その他」の中身を入力してください', 3000); document.getElementById('kanryo-hoshu-other').focus(); return; }
-    hoshu = hoshu.split('、').map(x => x === 'その他' ? otherText : x).join('、');
-  }
-  const ct = propTasksOf(bukken).checks;
-  const ctDone = document.querySelectorAll('#kanryo-tasks .task-item.checked').length;
-  if (ct.length && ctDone < ct.length) { toast(`☑ 物件チェックが残っています（${ctDone}/${ct.length}）`, 3000); return; }
-  showLoading('清掃完了を記録中...');
-  try {
-    const res = await gasPost({ type:'kintai', staff:currentStaff, date:today(), kind:'清掃完了', time, bukken, hoshu, memo });
-    if (res.ok) {
-      todayLog.push({ kind:'清掃完了', time, bukken, hoshu, memo, date:today() });
-      save(); closeModal('m-kanryo'); renderHome();
-      toast('✅ 清掃完了を記録しました');
-      openPhotoModal(false);
-      await sendDiscord(`━━━━━━━━━━━━\n✅ 清掃完了\n👤 名前：${currentStaff}\n📍 物件名：${bukken}\n📦 補充：${hoshu||'補充なし'}${ct.length ? '\n☑ 物件チェック：' + ct.length + '項目OK' : ''}\n🕐 時刻：${time}\n━━━━━━━━━━━━`);
-    } else { toast('❌ エラー: '+res.error, 3000); }
   } catch(e) { toast('❌ 通信エラー', 3000); } finally { hideLoading(); }
 }
 
@@ -1646,464 +1240,13 @@ async function submitTaikkin() {
   } catch(e) { toast('❌ 通信エラー', 3000); } finally { hideLoading(); }
 }
 
-// ========== 清掃写真（Googleドライブへ直接アップ） ==========
-// 写真受け取りGAS（管理システムとは別プロジェクト）。保存先：清掃写真/物件名/YYYY-MM/
-// ========== 物件ごとの注意・チェック ==========
-// 中身はスプレッドシート「物件チェック」（清掃写真GASの action:'tasks' から取得。前回分は端末に保存して電波が悪くても表示）
-let propTasks = {};
-let propTasksLoadedAt = 0;
-function propKey(s) { return String(s || '').normalize('NFKC').replace(/\s+/g, ' ').trim(); }
-function propTasksOf(bukken) { return propTasks[propKey(bukken)] || { notes: [], checks: [], always: [] }; }
-function escHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
-async function loadPropTasks() {
-  if (Date.now() - propTasksLoadedAt < 60000) return; // 1分以内は再取得しない
-  propTasksLoadedAt = Date.now();
-  try {
-    const j = await photoPost({ action: 'tasks' });
-    propTasks = j.tasks || {};
-    localStorage.setItem('cos_prop_tasks', JSON.stringify(propTasks));
-    if (document.getElementById('m-kaisho')?.classList.contains('open')) renderKaishoTasks();
-    if (document.getElementById('m-kanryo')?.classList.contains('open')) renderKanryoTasks();
-  } catch (e) { propTasksLoadedAt = 0; }
-}
-function renderKaishoTasks() {
-  const el = document.getElementById('kaisho-tasks');
-  if (!el) return;
-  const t = propTasksOf(document.getElementById('kaisho-bukken').value);
-  if (!t.notes.length) { el.innerHTML = ''; return; }
-  el.innerHTML = `<div class="task-box task-warn">
-    <div class="task-title">⚠️ この物件の注意</div>
-    <ul class="task-notes">${t.notes.map(n => `<li>${escHtml(n)}</li>`).join('')}</ul>
-    <label class="task-ok"><input type="checkbox" id="kaisho-task-ok"> 確認しました</label>
-  </div>`;
-}
-function renderKanryoTasks() {
-  const el = document.getElementById('kanryo-tasks');
-  if (!el) return;
-  const t = propTasksOf(document.getElementById('kanryo-bukken').value);
-  if (!t.checks.length) { el.innerHTML = ''; return; }
-  el.innerHTML = `<div class="task-box task-check">
-    <div class="task-title">☑ この物件のチェック <span id="kanryo-task-count">0/${t.checks.length}</span></div>
-    ${t.checks.map(c => `<div class="task-item" onclick="toggleTask(this)"><div class="hoshu-check">✓</div><span>${escHtml(c)}</span></div>`).join('')}
-    <div class="task-hint">全部チェックすると完了報告できます</div>
-  </div>`;
-}
-function toggleTask(el) {
-  el.classList.toggle('checked');
-  const box = document.getElementById('kanryo-tasks');
-  const n = box.querySelectorAll('.task-item').length, d = box.querySelectorAll('.task-item.checked').length;
-  const c = document.getElementById('kanryo-task-count');
-  if (c) { c.textContent = d + '/' + n; c.style.color = d === n ? 'var(--green, #34c759)' : ''; }
-}
-
-const PHOTO_GAS_URL = 'https://script.google.com/macros/s/AKfycbwrnnrfyqQRdfoNHsZo44KBepaBP3NYGLXS8WTgGoYRZgKb4OcFSZ87sQhLCxbvBWgV/exec';
-const PHOTO_MAX_PX = 1280;  // 長辺（1600→1280に下げて速く）
-const PHOTO_BATCH  = 25;    // 1回のURL発行枚数（10→25：GASへの問い合わせ回数を減らす。GAS側の上限は30）
-const PHOTO_CONC   = 3;     // 同時処理数
-const PHOTO_SKIP_REASONS = ['リネン未完成の為', '研修中', '直接送信済み', 'その他（理由）'];
-const PHOTO_SKIP_OTHER = 'その他（理由）'; // これを選んだときは理由の入力が必須
-const PHOTO_SKIP_LINEN = 'リネン未完成の為'; // これを選んだときは足りないリネンの枚数入力が必須
-const LINEN_ITEMS = ['D上', 'D下', 'S上', 'S下', '枕', 'タオル大', 'タオル小', 'バスマット'];
-let photoSkipReason = '';   // 選択中の理由（再描画しても保持）
-let linenInput = {};        // 足りないリネンの枚数 { 'D上': 1, ..., 'その他': '...' }
-const PHOTO_REQUIRED_FROM = '2026-11-01'; // この日から退勤時の写真が必須（それまではお試し：写真なしでも退勤できる）
-function photoRequired() { return today() >= PHOTO_REQUIRED_FROM; }
-// ｸﾘｰﾅｰｽﾞﾊｲ（外部業者）は写真機能の対象外
-function photoTargetStaff() { return !['ｸﾘｰﾅｰｽﾞﾊｲ','クリーナーズハイ','クリIナIズハイ'].includes(currentStaff); }
-
-let photoStatus = {};       // 物件名 -> { count, skipped, reason, folderUrl }
-let photoUploading = null;  // { bukken, done, failed, total }
-let photoRetry = {};        // 物件名 -> 送れなかったFile[]
-let photoTarget = '';
-let photoGate = false;
-let photoSkipOpen = '';
-
-function escHtml(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function loadPhotoStatus() {
-  try { photoStatus = JSON.parse(localStorage.getItem('cos_photo_' + today()) || '{}') || {}; } catch (e) { photoStatus = {}; }
-}
-function savePhotoStatus() {
-  try { localStorage.setItem('cos_photo_' + today(), JSON.stringify(photoStatus)); } catch (e) {}
-}
-// 今日「清掃完了」を記録した物件（記録順・重複なし）
-function photoBukkenToday() {
-  const list = [];
-  if (!photoTargetStaff()) return list;
-  todayLog.forEach(l => { if (l.kind === '清掃完了' && l.bukken && !list.includes(l.bukken)) list.push(l.bukken); });
-  return list;
-}
-function photoIsDone(b) { const s = photoStatus[b]; return !!(s && (s.count > 0 || s.skipped)); }
-function photoPending() { return photoBukkenToday().filter(b => !photoIsDone(b)); }
-
-// 退勤ボタン：写真が未アップの物件があれば先に写真画面
-function openTaikkin() {
-  loadPhotoStatus();
-  if (photoPending().length) { openPhotoModal(true); return; }
-  openModal('m-taikkin');
-}
-function photoGoTaikkin() {
-  const pend = photoPending();
-  if (photoUploading) { photoShowError('送信が終わるまでお待ちください'); return; }
-  if (pend.length) { photoShowError('写真が未アップの物件があります：' + pend.join('、')); return; }
-  closeModal('m-photo');
-  openModal('m-taikkin');
-}
-// お試し期間（PHOTO_REQUIRED_FROM より前）は写真なしでも退勤できる
-function photoTrialTaikkin() {
-  if (photoRequired()) return;
-  if (photoUploading) { photoShowError('送信が終わるまでお待ちください'); return; }
-  closeModal('m-photo');
-  openModal('m-taikkin');
-}
-function photoShowError(msg) {
-  const el = document.getElementById('photo-error');
-  el.textContent = msg; el.style.display = msg ? 'block' : 'none';
-}
-
-function openPhotoModal(gate) {
-  if (!photoTargetStaff()) return;
-  loadPhotoStatus();
-  photoGate = !!gate;
-  photoSkipOpen = '';
-  photoShowError('');
-  document.getElementById('photo-note').textContent = photoGate
-    ? (photoRequired()
-      ? '退勤の前に、今日清掃した物件の写真をアップしてください。全部「済」になると退勤へ進めます。'
-      : '【お試し期間：' + (+PHOTO_REQUIRED_FROM.slice(5, 7)) + '/' + (+PHOTO_REQUIRED_FROM.slice(8, 10)) + 'から必須】今日清掃した物件の写真をアップしてください。お試し期間中は写真なしでも退勤できます。')
-    : '清掃が終わった物件の写真を選んでください。選ぶと自動で送信されます。送信中は画面を閉じないでください。';
-  renderPhotoList();
-  document.getElementById('m-photo').classList.add('open');
-}
-
-function renderPhotoList() {
-  const list = photoBukkenToday();
-  const el = document.getElementById('photo-list');
-  const nextBtn = document.getElementById('photo-next-btn');
-  nextBtn.style.display = photoGate ? 'block' : 'none';
-  document.getElementById('photo-trial-btn').style.display = (photoGate && !photoRequired()) ? 'block' : 'none';
-  nextBtn.style.opacity = (photoPending().length || photoUploading) ? '0.5' : '1';
-  if (!list.length) {
-    el.innerHTML = '<div style="text-align:center;color:var(--muted);font-size:13px;padding:16px 0">今日の清掃完了の記録がありません</div>';
-    return;
-  }
-  el.innerHTML = list.map((b, i) => {
-    const s = photoStatus[b];
-    const up = photoUploading && photoUploading.bukken === b ? photoUploading : null;
-    const retryN = (photoRetry[b] || []).length;
-    let badge, body = '';
-    if (up) {
-      const pct = Math.round((up.done + up.failed) / up.total * 100);
-      badge = `<span style="background:rgba(0,122,255,.12);color:var(--accent);font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px">送信中 ${up.done + up.failed}/${up.total}</span>`;
-      body = `<div style="height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin-top:8px"><div style="height:100%;width:${pct}%;background:var(--accent);transition:width .2s"></div></div>
-        <div style="font-size:12px;color:var(--muted);margin-top:6px">画面を閉じたり、別のアプリに切り替えたりしないでください</div>`;
-    } else if (s && s.count > 0) {
-      badge = `<span style="background:rgba(52,199,89,.14);color:var(--green-d);font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px">済 ${s.count}枚</span>`;
-      body = `<button class="modal-btn modal-btn-cancel" style="margin:8px 0 0" onclick="photoPick(${i})">＋ 写真を追加</button>`;
-    } else if (s && s.skipped) {
-      badge = `<span style="background:rgba(142,142,147,.16);color:#636366;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px">写真なし</span>`;
-      body = `<div style="font-size:12px;color:var(--muted);margin-top:6px">理由：${escHtml(s.reason)}</div>
-        <button class="modal-btn modal-btn-cancel" style="margin:8px 0 0" onclick="photoPick(${i})">📷 写真を選ぶ</button>`;
-    } else {
-      badge = `<span style="background:rgba(255,59,48,.12);color:#ff3b30;font-size:12px;font-weight:600;padding:2px 8px;border-radius:6px">未</span>`;
-      body = `<button class="modal-btn modal-btn-primary" style="margin:8px 0 0" onclick="photoPick(${i})">📷 写真を選ぶ</button>`;
-      if (photoSkipOpen === b) {
-        body += `<div style="margin-top:10px;padding:10px;background:var(--bg);border-radius:10px">
-          <label class="form-label">写真なしの理由</label>
-          <select class="form-control" id="photo-skip-reason" onchange="photoSkipReason=this.value;renderPhotoList()"><option value=""${photoSkipReason ? '' : ' selected'}>選んでください</option>${PHOTO_SKIP_REASONS.map(r => `<option${r === photoSkipReason ? ' selected' : ''}>${r}</option>`).join('')}</select>
-          ${photoSkipReason === PHOTO_SKIP_LINEN ? linenFormHtml() : ''}
-          <input class="form-control" id="photo-skip-memo" placeholder="理由・補足（「その他」の場合は必須。例：点検のため）" style="margin-top:8px">
-          <button class="modal-btn" style="background:#636366;color:#fff;margin:8px 0 0" onclick="photoConfirmSkip(${i})">写真なしで完了にする</button>
-        </div>`;
-      } else {
-        body += `<div style="text-align:center;margin-top:8px"><span style="font-size:12px;color:var(--muted);text-decoration:underline;cursor:pointer" onclick="photoOpenSkip(${i})">写真なしで完了（理由を入力）</span></div>`;
-      }
-    }
-    if (retryN && !up) {
-      body += `<button class="modal-btn" style="background:#ff9500;color:#fff;margin:8px 0 0" onclick="photoRetrySend(${i})">⚠️ 送れなかった${retryN}枚を再送</button>`;
-    }
-    body += plusBlockHtml(b, i, !!up);
-    return `<div style="border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
-        <div style="font-weight:600;font-size:15px">${escHtml(b)}</div>${badge}
-      </div>${body}</div>`;
-  }).join('');
-}
-
-function photoPick(i) {
-  if (photoUploading) { toast('今の送信が終わるまでお待ちください'); return; }
-  photoPlusMode = false;
-  photoTarget = photoBukkenToday()[i];
-  photoShowError('');
-  document.getElementById('photo-input').click();
-}
-function onPhotoPicked(input) {
-  const files = Array.from(input.files || []);
-  input.value = '';
-  if (!files.length || !photoTarget) return;
-  const plusItem = photoPlusMode ? plusItemFor(photoTarget) : '';
-  photoPlusMode = false;
-  uploadPhotos(photoTarget, files, plusItem);
-}
-function photoRetrySend(i) {
-  if (photoUploading) { toast('今の送信が終わるまでお待ちください'); return; }
-  const b = photoBukkenToday()[i];
-  const files = photoRetry[b] || [];
-  if (files.length) uploadPhotos(b, files);
-}
-function photoOpenSkip(i) { photoSkipOpen = photoBukkenToday()[i]; photoSkipReason = ''; linenInput = {}; renderPhotoList(); }
-// リネン未完成：足りない枚数の入力欄（あとでこれを見て貼りに行く）
-function linenFormHtml() {
-  const rows = LINEN_ITEMS.map(k => {
-    const v = Number(linenInput[k]) || 0;
-    return `<div style="display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px dashed #e5e5ea">
-      <span style="font-weight:600">${k}</span>
-      <span style="display:flex;align-items:center;gap:8px">
-        <button type="button" onclick="linenStep('${k}',-1)" style="width:34px;height:34px;border-radius:50%;border:1px solid #c7c7cc;background:#fff;font-size:18px">−</button>
-        <input type="number" inputmode="numeric" min="0" value="${v}" oninput="linenInput['${k}']=Math.max(0,parseInt(this.value)||0)" style="width:52px;height:34px;text-align:center;font-size:16px;border:1px solid #c7c7cc;border-radius:8px">
-        <span style="font-size:13px">枚</span>
-        <button type="button" onclick="linenStep('${k}',1)" style="width:34px;height:34px;border-radius:50%;border:1px solid #c7c7cc;background:#fff;font-size:18px">＋</button>
-      </span></div>`;
-  }).join('');
-  return `<div style="margin-top:8px;padding:10px;border:1.5px solid #ff9500;border-radius:10px;background:#fff8ec">
-    <div style="font-weight:800;color:#c2410c;font-size:13px;line-height:1.5">※注意※ これを見ながら貼りに行くので、間違えないように<u>足りない分の枚数</u>を入れてください</div>
-    ${rows}
-    <input class="form-control" placeholder="その他（例：バスタオル追加・カバー汚れ など）" value="${escHtml(linenInput['その他'] || '')}" oninput="linenInput['その他']=this.value" style="margin-top:8px">
-  </div>`;
-}
-function linenStep(k, d) { linenInput[k] = Math.max(0, (Number(linenInput[k]) || 0) + d); renderPhotoList(); }
-function linenSummary() {
-  const parts = LINEN_ITEMS.filter(k => Number(linenInput[k]) > 0).map(k => k + ' ' + linenInput[k] + '枚');
-  const other = String(linenInput['その他'] || '').trim();
-  if (other) parts.push('その他：' + other);
-  return parts.join('／');
-}
-async function photoConfirmSkip(i) {
-  const b = photoBukkenToday()[i];
-  const reason = document.getElementById('photo-skip-reason').value;
-  const memo = document.getElementById('photo-skip-memo').value.trim();
-  if (!reason) { photoShowError('写真なしの理由を選んでください'); return; }
-  if (reason === PHOTO_SKIP_OTHER && !memo) { photoShowError('「その他」の場合は理由を入力してください'); return; }
-  let full = reason === PHOTO_SKIP_OTHER ? 'その他：' + memo : (memo ? reason + '：' + memo : reason);
-  if (reason === PHOTO_SKIP_LINEN) {
-    const lin = linenSummary();
-    if (!lin) { photoShowError('リネン未完成の場合は、足りないリネンの枚数を入力してください'); return; }
-    full = PHOTO_SKIP_LINEN + '（不足：' + lin + '）' + (memo ? '：' + memo : '');
-  }
-  photoStatus[b] = { count: 0, skipped: true, reason: full };
-  savePhotoStatus();
-  photoSkipOpen = ''; photoSkipReason = ''; linenInput = {}; photoShowError('');
-  renderPhotoList(); renderHome();
-  photoPost({ action: 'finish', staff: currentStaff, bukken: b, date: today(), count: 0, failed: 0, reason: full, folderUrl: '' }).catch(() => {});
-  const skipMsg = `━━━━━━━━━━━━\n⚠️ 清掃写真なし\n👤 名前：${currentStaff}\n📍 物件名：${b}\n📝 理由：${full}\n━━━━━━━━━━━━`;
-  await sendDiscord(skipMsg);
-  if (reason === PHOTO_SKIP_LINEN) await sendDiscordTo(LINEN_WEBHOOK, skipMsg); // リネン未完成は専用チャンネルにも
-}
-
-// 写真GASへの依頼（text/plainで送ると事前確認が発生しない）
-async function photoPost(body) {
-  const r = await fetch(PHOTO_GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
-  if (!r.ok) throw new Error('HTTP ' + r.status);
-  const j = await r.json();
-  if (!j.ok) throw new Error(j.error || '写真GASエラー');
-  return j;
-}
-function photoLoadImage(file) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    const u = URL.createObjectURL(file);
-    img.onload = () => { URL.revokeObjectURL(u); resolve(img); };
-    img.onerror = () => { URL.revokeObjectURL(u); reject(new Error('画像を読めません')); };
-    img.src = u;
-  });
-}
-async function photoResize(file) {
-  const img = await photoLoadImage(file);
-  const w = img.naturalWidth, h = img.naturalHeight;
-  const sc = Math.min(1, PHOTO_MAX_PX / Math.max(w, h));
-  const c = document.createElement('canvas');
-  c.width = Math.round(w * sc); c.height = Math.round(h * sc);
-  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-  const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.8));
-  c.width = c.height = 0;
-  if (!blob) throw new Error('変換に失敗しました');
-  return blob;
-}
-async function photoPut(url, blob) {
-  const r = await fetch(url, { method: 'PUT', body: blob });
-  if (r.status !== 200 && r.status !== 201) throw new Error('HTTP ' + r.status);
-}
-async function photoRetryCall(fn) {
-  let last;
-  for (let a = 0; a < 3; a++) {
-    if (a) await new Promise(r => setTimeout(r, 1000 * a));
-    try { return await fn(); } catch (e) { last = e; }
-  }
-  throw last;
-}
-
-async function uploadPhotos(bukken, files, plusItem) {
-  plusItem = plusItem || '';
-  photoUploading = { bukken, done: 0, failed: 0, total: files.length };
-  photoRetry[bukken] = [];
-  renderPhotoList();
-  let wakeLock = null;
-  try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
-  const failedFiles = [];
-  let folderUrl = (photoStatus[bukken] && photoStatus[bukken].folderUrl) || '';
-  let albumUrl = '';   // 実際に写真を入れたフォルダ（Discordに載せる）
-  const n = new Date();
-  // 保存先は オーナー/月/日 フォルダ。同じ日に同じオーナーの別物件が混ざるので、ファイル名の頭に物件名を付ける
-  const prefix = String(bukken).normalize('NFKC').replace(/[\\/:*?"<>|\s]+/g, '') + '_' + pad(n.getHours()) + pad(n.getMinutes()) + pad(n.getSeconds())
-    + (plusItem ? '_追加清掃_' + String(plusItem).normalize('NFKC').replace(/[\\/:*?"<>|\s（）()]+/g, '') : '');
-  const tm = { start: Date.now(), prep: 0, resize: 0, url: 0, send: 0 };   // ⏱ どこで時間がかかっているか計測（Discordに出す）
-  try {
-    let t = Date.now();
-    const prep = await photoRetryCall(() => photoPost({ action: 'prepare', bukken, date: today() }));
-    tm.prep = Date.now() - t;
-    folderUrl = prep.folderUrl;
-    albumUrl = 'https://drive.google.com/drive/folders/' + prep.folderId;
-    const batches = [];
-    for (let i = 0; i < files.length; i += PHOTO_BATCH) batches.push(files.slice(i, i + PHOTO_BATCH).map((f, k) => ({ f, idx: i + k + 1 })));
-    let next = 0;
-    const tick = () => { if (photoUploading) renderPhotoList(); };
-    const worker = async () => {
-      while (next < batches.length) {
-        const b = batches[next++];
-        const items = [];
-        for (const it of b) {
-          const tr = Date.now();
-          try { items.push({ f: it.f, name: prefix + '_' + String(it.idx).padStart(3, '0') + '.jpg', blob: await photoResize(it.f) }); }
-          catch (e) { failedFiles.push(it.f); photoUploading.failed++; tick(); }
-          tm.resize += Date.now() - tr;
-        }
-        if (!items.length) continue;
-        let urls;
-        const tu = Date.now();
-        try {
-          const j = await photoRetryCall(() => photoPost({ action: 'sessions', origin: location.origin, folderId: prep.folderId, files: items.map(x => ({ name: x.name, size: x.blob.size })) }));
-          urls = j.urls;
-        } catch (e) {
-          items.forEach(x => failedFiles.push(x.f)); photoUploading.failed += items.length; tick(); continue;
-        }
-        tm.url += Date.now() - tu;
-        const ts = Date.now();
-        await Promise.all(items.map(async (x, i) => {
-          try { await photoRetryCall(() => photoPut(urls[i], x.blob)); photoUploading.done++; }
-          catch (e) { failedFiles.push(x.f); photoUploading.failed++; }
-          tick();
-        }));
-        tm.send += Date.now() - ts;
-      }
-    };
-    await Promise.all(Array.from({ length: Math.min(PHOTO_CONC, batches.length) }, worker));
-  } catch (e) {
-    // 準備に失敗：全部未送信
-    files.forEach(f => { if (!failedFiles.includes(f)) failedFiles.push(f); });
-    photoUploading.failed = files.length - photoUploading.done;
-  }
-  const done = photoUploading.done;
-  const failed = files.length - done;
-  photoUploading = null;
-  photoRetry[bukken] = failed ? failedFiles : [];
-  if (wakeLock) wakeLock.release().catch(() => {});
-  if (done > 0 && !plusItem) {
-    const prev = photoStatus[bukken];
-    photoStatus[bukken] = Object.assign({}, prev || {}, { count: ((prev && prev.count) || 0) + done, skipped: false, reason: '', folderUrl });
-    savePhotoStatus();
-  }
-  if (plusItem) {
-    if (done > 0) await plusRecord(bukken, plusItem, 'やった', done, '', albumUrl);
-    renderPhotoList();
-    if (failed) toast(`⚠️ ${failed}枚送れませんでした。もう一度「やった（写真）」から送ってください`, 5000);
-    return;
-  }
-  renderPhotoList(); renderHome();
-  if (failed) toast(`⚠️ ${failed}枚送れませんでした。「再送」を押してください`, 5000);
-  else toast(`✅ ${bukken}：${done}枚アップしました`, 3000);
-  if (done > 0) {
-    photoPost({ action: 'finish', staff: currentStaff, bukken, date: today(), count: done, failed, reason: '', folderUrl }).catch(() => {});
-    const sec = ms => Math.round(ms / 1000);
-    const tmLine = `⏱ ${sec(Date.now() - tm.start)}秒（準備${sec(tm.prep)}・縮小${sec(tm.resize)}・URL${sec(tm.url)}・送信${sec(tm.send)}）`;
-    const photoMsg = `━━━━━━━━━━━━\n📷 清掃写真\n👤 名前：${currentStaff}\n📍 物件名：${bukken}\n🖼 枚数：${done}枚${failed ? '（失敗' + failed + '枚）' : ''}${albumUrl ? '\n🔗 ' + albumUrl : ''}\n${tmLine}\n━━━━━━━━━━━━`;
-    await sendDiscord(photoMsg);
-    await sendDiscordTo(PHOTO_WEBHOOK, photoMsg); // 清掃写真チャンネルにも
-  }
-}
-
-
-// ========== 🧽 追加清掃（プラス清掃） ==========
-// 写真画面の各物件に「今日の追加清掃」を出す。やった→写真を送る／できなかった／この物件にない
-let photoPlusMode = false;
-function plusInfoFor(b) {
-  if (!plusMap) return null;
-  if (plusMap[b]) return plusMap[b];
-  const n = s => String(s || '').normalize('NFKC').replace(/\s+/g, '');
-  const k = Object.keys(plusMap).find(x => n(x) === n(b));
-  return k ? plusMap[k] : null;
-}
-function plusItemFor(b) { const p = plusInfoFor(b); return p ? p.item : ''; }
-function plusBlockHtml(b, i, uploading) {
-  if (!photoTargetStaff()) return '';
-  const p = plusInfoFor(b);
-  if (!p) return '';
-  const st = photoStatus[b] && photoStatus[b].plus;
-  const head = `<div style="font-weight:600;font-size:14px">🧽 今日の追加清掃 <span style="font-size:12px;color:var(--muted)">（${p.no}/${p.total}回目）</span></div>
-    <div style="font-size:15px;margin:4px 0 2px">${escHtml(p.item)}</div>`;
-  let inner;
-  if (st) {
-    const label = st.result === 'やった' ? `✅ やった（写真${st.count || 0}枚）` : st.result === 'この物件にない' ? '➖ この物件にない' : '⚠️ できなかった' + (st.reason ? '：' + escHtml(st.reason) : '');
-    inner = `<div style="font-size:13px;color:var(--green-d);font-weight:600;margin-top:4px">${label}</div>`;
-    if (st.result === 'やった') inner += `<button class="modal-btn modal-btn-cancel" style="margin:6px 0 0" onclick="plusPick(${i})">＋ 追加清掃の写真を追加</button>`;
-  } else {
-    inner = `<button class="modal-btn" style="background:#0b8043;color:#fff;margin:6px 0 0" ${uploading ? 'disabled' : ''} onclick="plusPick(${i})">✅ やった（写真を送る）</button>
-      <div style="display:flex;gap:8px;margin-top:6px">
-        <button class="modal-btn modal-btn-cancel" style="margin:0;flex:1" onclick="plusNotDone(${i})">できなかった</button>
-        <button class="modal-btn modal-btn-cancel" style="margin:0;flex:1" onclick="plusNone(${i})">この物件にない</button>
-      </div>`;
-  }
-  return `<div style="margin-top:10px;padding:10px;background:rgba(11,128,67,.07);border:1px dashed rgba(11,128,67,.4);border-radius:10px">${head}${inner}</div>`;
-}
-function plusPick(i) {
-  if (photoUploading) { toast('今の送信が終わるまでお待ちください'); return; }
-  photoTarget = photoBukkenToday()[i];
-  photoPlusMode = true;
-  photoShowError('');
-  document.getElementById('photo-input').click();
-}
-async function plusNotDone(i) {
-  const b = photoBukkenToday()[i];
-  const item = plusItemFor(b);
-  const reason = (prompt('「' + item + '」ができなかった理由を入れてください（例：時間が足りなかった）') || '').trim();
-  if (!reason) { toast('理由を入れてください'); return; }
-  await plusRecord(b, item, 'できなかった', 0, reason, '');
-}
-async function plusNone(i) {
-  const b = photoBukkenToday()[i];
-  const item = plusItemFor(b);
-  if (!confirm(b + ' には「' + item + '」がありませんか？\n今後この物件では、この追加清掃をとばします。')) return;
-  await plusRecord(b, item, 'この物件にない', 0, '', '');
-}
-async function plusRecord(b, item, result, count, reason, url) {
-  const prev = photoStatus[b] || { count: 0, skipped: false, reason: '', folderUrl: '' };
-  const prevPlus = prev.plus && prev.plus.result === 'やった' ? prev.plus.count || 0 : 0;
-  prev.plus = { item, result, count: (result === 'やった' ? prevPlus + count : 0), reason };
-  photoStatus[b] = prev;
-  savePhotoStatus();
-  renderPhotoList();
-  try { await gasPost({ type: 'plus', staff: currentStaff, date: today(), bukken: b, item, result, count, reason }); } catch (e) {}
-  const icon = result === 'やった' ? '✅' : result === 'この物件にない' ? '➖' : '⚠️';
-  const msg = `━━━━━━━━━━━━\n🧽 追加清掃\n👤 名前：${currentStaff}\n📍 物件名：${b}\n🧽 項目：${item}\n${icon} ${result}${result === 'やった' ? '（写真' + count + '枚）' : ''}${reason ? '\n📝 ' + reason : ''}${url ? '\n🔗 ' + url : ''}\n━━━━━━━━━━━━`;
-  try { await sendDiscord(msg); } catch (e) {}
-  toast(icon + ' 追加清掃「' + item + '」：' + result, 3000);
-}
-
 // ========== SHIFT EXCEL UPLOAD ==========
 // シフトデータをlocalStorageに保存
 function saveShiftData(shifts) {
-  localStorage.setItem('cos_shift_data', JSON.stringify(shifts));
+  localStorage.setItem('costk_shift_data', JSON.stringify(shifts));
 }
 function loadShiftData() {
-  return JSON.parse(localStorage.getItem('cos_shift_data') || '[]');
+  return JSON.parse(localStorage.getItem('costk_shift_data') || '[]');
 }
 
 function handleShiftFile(input) {
@@ -2390,7 +1533,6 @@ function renderShiftList(shifts, ms) {
           ${s.role?`<span style="font-size:11px;padding:2px 7px;border-radius:20px;font-weight:600;background:${s.role==='清掃'?'rgba(52,199,89,0.12)':'rgba(255,149,0,0.12)'};color:${s.role==='清掃'?'var(--green-d)':'#c67800'}">${s.role}</span>`:''}
         </div>
         ${s.bukken?`<div style="font-size:13px;font-weight:600;color:var(--text);margin-top:4px;display:flex;align-items:center;flex-wrap:wrap">🏠 ${s.bukken}${manualBtnHtml(s.bukken)}</div>`:''}
-        ${s.bukken?bukkenInfoHtml(s.bukken):''}
         ${s.linen?`<div style="font-size:11px;color:var(--muted);margin-top:3px;line-height:1.4">🛏 ${s.linen}</div>`:''}
         ${s.memo?`<div style="font-size:12px;color:var(--muted);margin-top:2px">${s.memo}</div>`:''}
       </div>
@@ -2475,7 +1617,7 @@ function buildHistoryView(kintai) {
           <div class="hist-time">${r.time||'—'}</div>
           <div class="hist-info">
             <div class="hist-name">${r.bukken||''} <span class="badge ${dot}">${kind}</span></div>
-            ${r.transport>0||r.parking>0||r.distance>0||r.commute>0?`<div class="hist-sub">交¥${r.transport||0} P¥${r.parking||0} ${r.commute?'通勤'+r.commute+'km ':''}${r.distance?'業務'+r.distance+'km':''}</div>`:''}
+            ${r.transport>0||r.parking>0?`<div class="hist-sub">交¥${r.transport||0} P¥${r.parking||0} ${r.distance?r.distance+'km':''}</div>`:''}
             ${r.hosoku?`<div class="hist-sub">📦 ${r.hosoku}</div>`:''}
             ${r.memo?`<div class="hist-sub">${r.memo}</div>`:''}
           </div>
@@ -2629,39 +1771,6 @@ function manualBtnHtml(name) {
   return `<button onclick="event.stopPropagation();openBukkenManual('${safe}')" style="font-size:11px;padding:3px 9px;border-radius:20px;border:1px solid var(--border);background:#eef4ff;color:#1a73e8;font-weight:600;cursor:pointer;margin-left:6px">📋 マニュアル</button>`;
 }
 
-// ========== 物件の情報（オーナー・難易度）==========
-// 【マスタ】物件一覧の「オーナー」「難易度」「OUT時刻」「IN時刻」列をGASから読み込んで、物件名の横に表示する
-let bukkenInfo = {};
-try { bukkenInfo = JSON.parse(localStorage.getItem('cos_bukken_info') || '{}'); } catch (e) { bukkenInfo = {}; }
-async function loadBukkenInfo() {
-  if (!GAS_URL) return;
-  try {
-    const res = await gasGet({ type: 'bukkenInfo' });
-    if (res && res.ok && res.info) {
-      bukkenInfo = res.info;
-      try { localStorage.setItem('cos_bukken_info', JSON.stringify(bukkenInfo)); } catch (e) {}
-      if (document.getElementById('tp-shift')?.classList.contains('on') && typeof shiftData !== 'undefined') renderShiftList(shiftData, monthStr(shiftMonth));
-      if (document.getElementById('m-manual-picker')?.classList.contains('open')) renderManualPickerList();
-    }
-  } catch (e) { /* 読めなくても予定表はそのまま使える */ }
-}
-function findBukkenInfo(name) {
-  if (!name) return null;
-  if (bukkenInfo[name.trim()]) return bukkenInfo[name.trim()];
-  const norm = normalizeBukkenName(name);
-  const hit = Object.keys(bukkenInfo).find(k => normalizeBukkenName(k) === norm);
-  return hit ? bukkenInfo[hit] : null;
-}
-function bukkenInfoHtml(name) {
-  const inf = findBukkenInfo(name);
-  if (!inf || (!inf.owner && !inf.level && !inf.out && !inf.in)) return '';
-  const lv = Math.max(0, Math.min(5, parseInt(inf.level, 10) || 0));
-  const stars = lv ? `<span style="color:#f5a623;letter-spacing:1px">${'★'.repeat(lv)}</span><span style="color:#ddd;letter-spacing:1px">${'★'.repeat(5 - lv)}</span>` : '';
-  return `<div style="font-size:11px;color:var(--muted);margin-top:3px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-    ${inf.owner ? `<span>👤 ${inf.owner}</span>` : ''}${stars ? `<span>難易度 ${stars}</span>` : ''}
-    ${(inf.out || inf.in) ? `<span style="color:var(--text);font-weight:600">🕙 ${inf.out ? 'OUT ' + inf.out : ''}${inf.out && inf.in ? '／' : ''}${inf.in ? 'IN ' + inf.in : ''}</span>` : ''}</div>`;
-}
-
 // 予定に出ていない物件でも、物件一覧から選んで誰でもマニュアルを見られるようにする
 function showManualPicker() {
   const search = document.getElementById('manual-picker-search');
@@ -2688,7 +1797,7 @@ function renderManualPickerList() {
   listEl.innerHTML = filtered.map(name => {
     const safe = String(name).replace(/'/g, "\\'");
     return `<button onclick="closeModal('m-manual-picker');openBukkenManual('${safe}')" style="text-align:left;padding:12px 14px;background:var(--card);border:1.5px solid var(--border);border-radius:12px;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:space-between">
-      <span>${name}${bukkenInfoHtml(name)}</span><span style="color:var(--muted);font-size:16px">›</span>
+      <span>${name}</span><span style="color:var(--muted);font-size:16px">›</span>
     </button>`;
   }).join('');
 }
@@ -2697,7 +1806,7 @@ function renderManualPickerList() {
 let currentLinkType = '';
 
 function openLink(type) {
-  const key = 'cos_link_' + type;
+  const key = 'costk_link_' + type;
   const saved = localStorage.getItem(key);
   if (saved) {
     window.open(saved, '_blank');
@@ -2716,7 +1825,7 @@ function saveLink() {
   const url = document.getElementById('link-url-input').value.trim();
   if (!url) { toast('URLを入力してください'); return; }
   if (!url.startsWith('http')) { toast('正しいURLを入力してください（https://...）'); return; }
-  localStorage.setItem('cos_link_' + currentLinkType, url);
+  localStorage.setItem('costk_link_' + currentLinkType, url);
   closeModal('m-link');
   window.open(url, '_blank');
   toast('✅ URLを保存しました');
@@ -2732,34 +1841,15 @@ function openModal(id) {
     document.getElementById('shift-upload-result').style.display = 'none';
     document.getElementById('shift-upload-zone').style.display = 'block';
   }
-  // 物件ごとの注意・チェック（選んでいる物件に合わせて表示し直す）
-  if (id === 'm-kaisho') { loadPropTasks(); renderKaishoTasks(); }
+  // 清掃開始・完了：物件の候補を出す。完了は清掃中の物件を自動で入れる
+  if (id === 'm-kaisho' || id === 'm-kanryo') fillBukkenRecent_();
+  if (id === 'm-kaisho') document.getElementById('kaisho-bukken').value = '';
   if (id === 'm-kanryo') {
-    // 清掃開始した物件のうち、まだ完了していない最後の物件を自動で選ぶ
-    const sel = document.getElementById('kanryo-bukken');
-    if (sel) {
-      const started = todayLog.filter(l => l.kind === '清掃開始').map(l => l.bukken);
-      const done = todayLog.filter(l => l.kind === '清掃完了').map(l => l.bukken);
-      const open = started.filter(b => !done.includes(b)).pop();
-      if (open && [...sel.options].some(o => o.value === open)) sel.value = open;
-    }
-    loadPropTasks(); renderKanryoTasks();
-  }
-  // ｸﾘｰﾅｰｽﾞﾊｲの場合、清掃完了モーダルの補充欄は専用の選択肢（複数選択）を表示
-  if (id === 'm-kanryo') {
-    const isCleanersHigh = ['ｸﾘｰﾅｰｽﾞﾊｲ','クリーナーズハイ','クリIナIズハイ'].includes(currentStaff);
-    const hoshuBlock = document.getElementById('kanryo-hoshu-block');
-    const hoshuMemoBlock = document.getElementById('kanryo-hoshu-memo-block');
-    if (hoshuBlock) hoshuBlock.style.display = 'block';
-    if (hoshuMemoBlock) hoshuMemoBlock.style.display = 'none';
-    // ｸﾘｰﾅｰｽﾞﾊｲはBlues／OPT専用の5項目、それ以外は通常の備品リストを表示
-    renderKanryoHoshu();   // 選ばれている物件に合わせた補充表（山王・日商ビル・小路東・Naniwa Blueは専用）
-    // チェックをリセット
-    document.querySelectorAll('#kanryo-hoshu-checks .hoshu-item').forEach(i => i.classList.remove('checked'));
-    const memoEl = document.getElementById('kanryo-hoshu-memo');
-    if (memoEl) memoEl.value = '';
-    const otherEl = document.getElementById('kanryo-hoshu-other');
-    if (otherEl) { otherEl.value = ''; otherEl.style.display = 'none'; }
+    document.getElementById('kanryo-bukken').value = openCleaning_();
+    document.getElementById('kanryo-hoshu').value = '';
+    document.getElementById('kanryo-hoshu').disabled = false;
+    document.getElementById('kanryo-hoshu-nashi').checked = false;
+    document.getElementById('kanryo-memo').value = '';
   }
   // 退勤モーダルを開くとき、休憩開始・終了の記録から休憩時間を自動計算
   if (id === 'm-taikkin') {
@@ -2774,12 +1864,8 @@ function openModal(id) {
         const [eh, em] = ends[i].split(':').map(Number);
         totalBreakMins += (eh * 60 + em) - (sh * 60 + sm);
       }
-      kyukeiEl.value = totalBreakMins > 0 ? totalBreakMins : 0;
+      if (totalBreakMins > 0) kyukeiEl.value = totalBreakMins;
     }
-    const bihinEl = document.getElementById('taikkin-bihin');
-    if (bihinEl) bihinEl.value = '';
-    const bihinDetail = document.getElementById('taikkin-bihin-detail');
-    if (bihinDetail) bihinDetail.style.display = 'none';
   }
   document.getElementById(id).classList.add('open');
 }
@@ -2788,10 +1874,7 @@ document.querySelectorAll('.modal-bg').forEach(el => el.addEventListener('click'
 
 // ========== TAB ==========
 function switchTab(name, el) {
-  if (name === 'pay') {
-    checkPinThenSwitch(name, el);
-    return;
-  }
+  if (name === 'pay') { checkPinThenSwitch(name, el); return; }
   actuallySwitchTab(name, el);
 }
 
@@ -2848,9 +1931,7 @@ async function syncData() {
     if (s.ok) { staffList = s.staff; }
     const b = await gasGet({ type:'bukken' });
     if (b.ok) { bukkenList = b.bukken; populateBukkenSelects(); }
-    try { const i = await gasGet({ type:'init' }); if (i.ok) { if (i.plus) plusMap = i.plus; if (i.staff) staffList = i.staff; } } catch (e) {}
     save();
-    showMyRank();
     toast('✅ 同期完了');
   } catch(e) { toast('❌ 通信エラー', 3000); } finally { hideLoading(); }
 }
