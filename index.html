@@ -155,6 +155,7 @@ select.form-control { -webkit-appearance: none; }
 .kb-row { display:flex; align-items:center; gap:6px; padding:8px 0; border-bottom:1px solid var(--border); }
 .kb-row.past { opacity:.4; }
 .kb-row.locked { opacity:.45; background:#f7f7f7; }
+.kb-row.missing { background:#fff1f0; box-shadow: inset 4px 0 0 #ff3b30; }
 .kb-lock { font-size:11px; color:var(--muted); font-weight:700; margin-left:2px; }
 .kb-date { width:64px; font-size:14px; font-weight:600; flex-shrink:0; }
 .kb-date .sun { color:#e53935; } .kb-date .sat { color:#1e88e5; }
@@ -162,6 +163,9 @@ select.form-control { -webkit-appearance: none; }
 .kb-btn { min-width:38px; padding:8px 6px; border-radius:10px; border:1.5px solid var(--border); background:var(--card); font-size:15px; font-weight:700; font-family:var(--sans); cursor:pointer; }
 .kb-btn.on { background:var(--accent); border-color:var(--accent); color:#fff; }
 .kb-time { width:78px; padding:8px 6px; border-radius:10px; border:1.5px solid var(--border); font-size:14px; font-family:var(--sans); }
+.kb-chip { padding:5px 8px; border-radius:8px; border:1px dashed var(--accent); background:#fff; color:var(--accent); font-size:12px; font-weight:700; font-family:var(--sans); cursor:pointer; }
+.kb-fill { display:flex; gap:6px; margin:4px 0 6px; }
+.kb-fill input { width:96px; padding:10px 8px; border-radius:12px; border:1.5px solid var(--border); font-size:15px; font-family:var(--sans); }
 .kb-time.on { border-color:var(--accent); background:rgba(0,122,255,.08); }
 
 .kb-half { font-size:13px; font-weight:800; color:var(--accent); margin:12px 0 2px; }
@@ -728,11 +732,13 @@ select.form-control { -webkit-appearance: none; }
       <div class="month-nav-lbl" id="kibou-month-lbl"></div>
       <button class="month-nav-btn" onclick="changeKibouMonth(1)">›</button>
     </div>
-    <div class="kb-period">📅 提出の期間<br>・<b>前半（1〜15日）</b>：前の月の <b>20日〜25日</b><br>・<b>後半（16日〜月末）</b>：その月の <b>5日〜10日</b></div>
+    <div class="kb-period">📅 提出の期間と締切<br>・<b>前半（1〜15日）</b>：前の月の <b>20日〜25日</b>（締切 25日）<br>・<b>後半（16日〜月末）</b>：その月の <b>5日〜10日</b>（締切 10日）</div>
     <div style="font-size:12px;color:var(--muted);margin-bottom:6px;line-height:1.6">
       ○・×・ー を選ぶか、時間を「17-」「11-18」のように入力<br>（同じボタンをもう一度押すと消えます）<br>
-      <b style="color:#c0392b">🔒 提出した日は変更できません。変更がある場合は大倉まで連絡してください</b>
+      <b>半月分の日を全部選んでから提出してください</b>（空いている日があると提出できません）<br>
+      <b style="color:#c0392b">🔒 提出した日・締切を過ぎた日は変更できません。変更がある場合は大倉まで連絡してください</b>
     </div>
+    <div class="kb-fill"><input id="kibou-fill-time" placeholder="時間" oninput="kibouFillLabel()"><button id="kibou-fill-btn" onclick="fillKibouOk()" style="flex:1;padding:10px 4px;border-radius:12px;font-family:var(--sans);font-size:14px;font-weight:700;cursor:pointer;border:1.5px solid var(--accent);background:#fff;color:var(--accent)">あと全部 ○</button><button onclick="fillKibouOk('×')" style="flex:1;padding:10px 4px;border-radius:12px;font-family:var(--sans);font-size:14px;font-weight:700;cursor:pointer;border:1.5px solid #c0392b;background:#fff;color:#c0392b">あと全部 ×</button></div><div style="font-size:11px;color:var(--muted);margin:-2px 0 6px">⏰ 時間で出す人は、左に「10-16」などを入れてから「あと全部」を押すと、空いている日が全部その時間になります</div>
     <div id="kibou-list"></div>
     <button class="modal-btn modal-btn-primary" id="kibou-save-btn" onclick="saveKibou()">この内容で提出</button>
     <button class="modal-btn modal-btn-cancel" onclick="closeModal('m-kibou')">閉じる</button>
@@ -2901,6 +2907,11 @@ function kibouIsTime(v) { return v !== '' && !['○', '×', 'ー'].includes(v); 
 function renderKibou() {
   const W = ['日', '月', '火', '水', '木', '金', '土'];
   let lastHalf = 0;
+  // よく使う時間（入れた時間を最大3つ）をタップで入れられるように
+  const cnt = {};
+  kibouDays.forEach(d => { if (kibouIsTime(d.value)) cnt[d.value] = (cnt[d.value] || 0) + 1; });
+  const chips = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]).slice(0, 2);
+  kibouFillLabel();
   document.getElementById('kibou-list').innerHTML = kibouDays.map((d, i) => {
     const dt = new Date(d.date + 'T00:00:00');
     const h = dt.getDate() <= 15 ? 1 : 2;
@@ -2912,12 +2923,13 @@ function renderKibou() {
     const dis = d.editable ? '' : 'disabled';
     const b = v => '<button class="kb-btn' + (d.value === v ? ' on' : '') + '" ' + dis + ' onclick="setKibou(' + i + ',\'' + v + '\')">' + v + '</button>';
     const tv = kibouIsTime(d.value) ? d.value : '';
-    const rowCls = d.editable ? '' : (d.locked ? ' locked' : ' past');
+    const rowCls = d.editable ? (d.missing ? ' missing' : '') : ((d.locked || d.closed) ? ' locked' : ' past');
     return head + '<div class="kb-row' + rowCls + '">' +
       '<div class="kb-date">' + (dt.getMonth() + 1) + '/' + dt.getDate() + ' <span class="' + wc + '">' + W[w] + '</span>' +
-      (d.locked ? '<div class="kb-lock">🔒提出済み</div>' : '') + '</div>' +
+      (d.locked ? '<div class="kb-lock">🔒提出済み</div>' : d.closed ? '<div class="kb-lock">⏰締切済み</div>' : '') + '</div>' +
       '<div class="kb-btns">' + b('○') + b('×') + b('ー') +
       '<input class="kb-time' + (tv ? ' on' : '') + '" ' + dis + ' placeholder="時間" value="' + escHtml(tv) + '" onchange="setKibouTime(' + i + ', this.value.trim())">' +
+      (d.editable ? chips.filter(t => t !== d.value).map(t => '<button class="kb-chip" onclick="setKibouTime(' + i + ',\'' + escHtml(t) + '\')">' + escHtml(t) + '</button>').join('') : '') +
       '</div></div>';
   }).join('');
 }
@@ -2925,6 +2937,7 @@ function setKibou(i, v) {
   const d = kibouDays[i];
   if (!d || !d.editable) return;
   d.value = (d.value === v) ? '' : v;   // 同じボタンをもう一度押すと空に戻す
+  d.missing = false;
   renderKibou();
 }
 function setKibouTime(i, v) {
@@ -2933,9 +2946,42 @@ function setKibouTime(i, v) {
   d.value = v;
   renderKibou();
 }
+// 表示している日のうち、空いている日を全部 ○ にする
+function kibouFillVal_() {
+  const el = document.getElementById('kibou-fill-time');
+  return el ? el.value.trim().replace(/[〜～~ー－]/g, '-').replace(/[０-９]/g, c => String.fromCharCode(c.charCodeAt(0) - 0xFEE0)) : '';
+}
+function kibouFillLabel() {
+  const b = document.getElementById('kibou-fill-btn');
+  if (b) { const v = kibouFillVal_(); b.textContent = v ? 'あと全部「' + v + '」' : 'あと全部 ○'; }
+}
+function fillKibouOk(force) {
+  const fv = force || kibouFillVal_() || '○';
+  let n = 0;
+  kibouDays.forEach(d => {
+    const h = Number(d.date.slice(8, 10)) <= 15 ? 1 : 2;
+    if (kibouHalf && h !== kibouHalf) return;
+    if (d.editable && !String(d.value || '').trim()) { d.value = fv; d.missing = false; n++; }
+  });
+  renderKibou();
+  toast(n ? '空いている ' + n + '日を「' + fv + '」にしました' : '空いている日はありません');
+}
 async function saveKibou() {
   const changed = kibouDays.filter(d => d.editable && d.value !== d.orig);
   if (changed.length === 0) { toast('変更はありません'); return; }
+  // 変えた日がある半月は、空いている日を残さない（空けておいて後から✕を足せないように）
+  const halfOf = d => Number(d.date.slice(8, 10)) <= 15 ? 1 : 2;
+  const halves = {};
+  changed.forEach(d => { halves[halfOf(d)] = true; });
+  const empty = kibouDays.filter(d => d.editable && halves[halfOf(d)] && !String(d.value || '').trim());
+  kibouDays.forEach(d => { d.missing = empty.indexOf(d) >= 0; });
+  if (empty.length) {
+    renderKibou();
+    toast('⚠ まだ選んでいない日が ' + empty.length + '日あります（赤い日）', 4500);
+    const first = document.querySelector('#kibou-list .kb-row.missing');
+    if (first) first.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    return;
+  }
   const entries = {};
   changed.forEach(d => { entries[d.date] = d.value; });
   showLoading('シフト希望を送信中...');
@@ -2943,7 +2989,8 @@ async function saveKibou() {
     const res = await gasGet({ type: 'kibou_save', staff: currentStaff, month: kibouMonth6(), entries: JSON.stringify(entries) });
     hideLoading();
     if (!res.ok) { toast('⚠ ' + (res.error || '送信できませんでした'), 4000); return; }
-    if (res.locked && res.locked.length) toast('🔒 提出済みの日は変更できません。変更は大倉まで', 4000);
+    if (res.closed && res.closed.length) toast('⏰ 締切を過ぎた日は出せません。変更は大倉まで', 4000);
+    else if (res.locked && res.locked.length) toast('🔒 提出済みの日は変更できません。変更は大倉まで', 4000);
     else if (res.bad && res.bad.length) toast('⚠ 時間の書き方が違う日があります（例: 17- / 11-18）', 4000);
     else toast('✅ シフト希望を提出しました');
     loadKibou();
